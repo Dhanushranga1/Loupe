@@ -646,9 +646,7 @@ def find_untested_high_impact_symbols_impl(
     # is a presentation-only concern here, with the real total preserved so truncation is
     # visible rather than silent.
     symbols_by_id = {s.id: s for s in index.symbols}
-    pairs = graph_find_untested_high_impact_symbols(
-        index.graph.graph, symbols_by_id, index.graph.pagerank_scores, min_impact=min_impact
-    )
+    pairs = graph_find_untested_high_impact_symbols(index.graph.graph, symbols_by_id, min_impact=min_impact)
     results = [
         UntestedHighImpactSymbolResponse(symbol=_to_summary(symbols_by_id[sid]), impact_size=impact_size)
         for sid, impact_size in pairs[:max_results]

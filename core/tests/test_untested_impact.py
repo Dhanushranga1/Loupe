@@ -89,7 +89,7 @@ def test_excludes_tested_symbol_even_though_it_has_the_largest_blast_radius(repo
     g, symbols_by_id = repo
     format_currency_id = _id_by_name(symbols_by_id, "format_currency")
 
-    results = find_untested_high_impact_symbols(g.graph, symbols_by_id, g.pagerank_scores)
+    results = find_untested_high_impact_symbols(g.graph, symbols_by_id)
 
     assert format_currency_id not in {sid for sid, _ in results}
 
@@ -104,7 +104,7 @@ def test_returns_untested_symbols_sorted_by_impact_size_descending(repo):
     validate_email_id = _id_by_name(symbols_by_id, "validate_email")
     order_total_id = _id_by_name(symbols_by_id, "Order.total")
 
-    results = find_untested_high_impact_symbols(g.graph, symbols_by_id, g.pagerank_scores)
+    results = find_untested_high_impact_symbols(g.graph, symbols_by_id)
     by_id = dict(results)
 
     assert by_id[validate_email_id] == 2
@@ -119,7 +119,7 @@ def test_min_impact_filters_out_lower_impact_untested_symbols(repo):
     g, symbols_by_id = repo
     validate_email_id = _id_by_name(symbols_by_id, "validate_email")
 
-    results = find_untested_high_impact_symbols(g.graph, symbols_by_id, g.pagerank_scores, min_impact=2)
+    results = find_untested_high_impact_symbols(g.graph, symbols_by_id, min_impact=2)
 
     assert results == [(validate_email_id, 2)]
 
@@ -128,6 +128,22 @@ def test_zero_impact_untested_leaf_is_excluded_by_default_min_impact(repo):
     g, symbols_by_id = repo
     unused_utility_id = _id_by_name(symbols_by_id, "unused_utility")
 
-    results = find_untested_high_impact_symbols(g.graph, symbols_by_id, g.pagerank_scores)
+    results = find_untested_high_impact_symbols(g.graph, symbols_by_id)
 
     assert unused_utility_id not in {sid for sid, _ in results}
+
+
+def test_impact_size_matches_analyze_impacts_own_definition(repo):
+    """Correctness anchor for the optimization in this module's own docstring:
+    calling expand_dependencies directly (not analyze_impact) must keep
+    reporting exactly what analyze_impact would have -- direct + transitive
+    callers, depth=2 incoming -- for every untested symbol, not just the
+    ones the other tests above happen to check by name."""
+    from loupe_core.graph.impact import analyze_impact
+
+    g, symbols_by_id = repo
+    results = find_untested_high_impact_symbols(g.graph, symbols_by_id, min_impact=0)
+
+    for symbol_id, impact_size in results:
+        report = analyze_impact(g.graph, symbols_by_id, g.pagerank_scores, symbol_id)
+        assert impact_size == len(report.directly_affected) + len(report.transitively_affected)
