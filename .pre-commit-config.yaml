@@ -1,0 +1,32 @@
+# Install once: tools/.venv/bin/pre-commit install
+# Hooks use local tools only, so committing never needs the network.
+repos:
+  - repo: local
+    hooks:
+      - id: architecture
+        name: architecture rules
+        entry: python3 tools/check_architecture.py
+        language: system
+        pass_filenames: false
+      - id: module-map
+        name: module map is current
+        entry: python3 tools/module_map.py --check
+        language: system
+        pass_filenames: false
+      - id: ruff
+        name: ruff
+        entry: tools/.venv/bin/ruff check --force-exclude
+        language: system
+        types: [python]
+      - id: mypy
+        name: mypy (adopted directories)
+        entry: tools/.venv/bin/mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: lens
+        name: lens lint, format, boundaries, types
+        entry: npm --prefix lens run check
+        language: system
+        files: ^lens/
+        pass_filenames: false

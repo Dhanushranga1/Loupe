@@ -1,0 +1,4 @@
+dist
+package-lock.json
+# Already over the line limit; format it when it is split.
+src/graph/ForceGraph.ts

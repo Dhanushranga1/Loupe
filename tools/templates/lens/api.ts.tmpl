@@ -1,0 +1,6 @@
+// Server calls made by the {kebab} page.
+
+import { getJSON } from "../../lib/http";
+import type { {pascal}Response } from "./types";
+
+export const fetch{pascal} = () => getJSON<{pascal}Response>("/{snake}");

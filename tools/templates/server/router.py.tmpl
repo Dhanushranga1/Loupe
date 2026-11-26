@@ -1,0 +1,15 @@
+"""HTTP surface of {snake}: parse the request, call the service, return."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter
+
+from .schemas import {pascal}Response
+from .service import get_{snake}_impl
+
+router = APIRouter()
+
+
+@router.get("/{snake}", operation_id="{snake}")
+async def {snake}_route() -> {pascal}Response:
+    return get_{snake}_impl()

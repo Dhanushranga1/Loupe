@@ -19,7 +19,8 @@ from fastapi_mcp import FastApiMCP
 
 from . import dashboard, mcp_tools
 from .bootstrap import bootstrap
-from .config import DEFAULT_PORT, INDEX_SCHEMA_VERSION, MCP_TOOL_SCHEMA_VERSION, load_config
+from .config import INDEX_SCHEMA_VERSION, MCP_TOOL_SCHEMA_VERSION, load_config
+from .features import ROUTERS as FEATURE_ROUTERS
 from .feedback import FeedbackRequest, FeedbackStore
 from .resources import register_resources
 from .indexer_worker import IndexerWorker
@@ -75,8 +76,8 @@ def create_app(repo_root: Path | None = None) -> FastAPI:
         allow_methods=["GET", "POST"],
         allow_headers=["*"],
     )
-    app.include_router(mcp_tools.router)
-    app.include_router(dashboard.router)
+    for router in (mcp_tools.router, dashboard.router, *FEATURE_ROUTERS):
+        app.include_router(router)
 
     @app.get("/loupe/version", operation_id="loupe_version")
     async def loupe_version() -> dict[str, int]:

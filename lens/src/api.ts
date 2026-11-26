@@ -1,8 +1,8 @@
-// Typed client for Loupe's plain REST /dashboard/* endpoints (server/app/dashboard.py).
+// Typed client for Loupe's plain REST /dashboard/* endpoints (mcp_server/loupe_mcp_server/dashboard.py).
 // Deliberately not MCP: this app never speaks MCP protocol, just plain fetch()
 // against the same FastAPI process Claude Code's MCP client also connects to.
 
-const BASE_URL = import.meta.env.VITE_LOUPE_SERVER_URL ?? "http://127.0.0.1:8765";
+import { BASE_URL, getJSON } from "./lib/http";
 
 export interface DashboardStatus {
   repo_root: string;
@@ -80,14 +80,6 @@ export interface FeedbackEntry {
   note: string | null;
   submitted_at: number;
   source: "dashboard" | "claude_self_report";
-}
-
-async function getJSON<T>(path: string): Promise<T> {
-  const response = await fetch(`${BASE_URL}${path}`);
-  if (!response.ok) {
-    throw new Error(`${path} -> HTTP ${response.status}`);
-  }
-  return response.json() as Promise<T>;
 }
 
 export const api = {

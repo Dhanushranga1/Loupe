@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { LoupeMark } from "./LoupeMark";
+import { LoupeMark } from "./ui/LoupeMark";
 import { useConnectionStatus } from "../hooks/useConnectionStatus";
 import { useGoToShortcuts } from "../hooks/useGoToShortcuts";
 

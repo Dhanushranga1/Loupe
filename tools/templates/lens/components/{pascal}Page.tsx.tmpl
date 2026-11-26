@@ -1,0 +1,22 @@
+// The {kebab} page.
+
+import { PageHeader } from "../../../components/ui/PageHeader";
+import { Empty, ErrorPanel, Loading } from "../../../components/ui/StateViews";
+import { useApi } from "../../../lib/useApi";
+import { fetch{pascal} } from "../api";
+
+export function {pascal}Page() {
+  const result = useApi(fetch{pascal});
+
+  return (
+    <div>
+      <PageHeader title="{title}" />
+      <div className="p-8">
+        {result.status === "loading" && <Loading />}
+        {result.status === "error" && <ErrorPanel message={result.error} />}
+        {result.status === "ready" && result.data.items.length === 0 && <Empty label="Nothing here yet." />}
+        {result.status === "ready" && result.data.items.map((item) => <div key={item}>{item}</div>)}
+      </div>
+    </div>
+  );
+}

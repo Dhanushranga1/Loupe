@@ -1,6 +1,6 @@
-import { PageHeader } from "../components/PageHeader";
-import { Loading, ErrorPanel } from "../components/StateViews";
-import { useApi } from "../hooks/useApi";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Loading, ErrorPanel } from "../components/ui/StateViews";
+import { useApi } from "../lib/useApi";
 import { api } from "../api";
 
 function Readout({ label, value, accent = false }: { label: string; value: string | number; accent?: boolean }) {
@@ -8,7 +8,9 @@ function Readout({ label, value, accent = false }: { label: string; value: strin
     <div className="group relative overflow-hidden rounded-[var(--radius-panel)] border border-border bg-surface px-5 py-4">
       <div className="absolute inset-x-0 top-0 h-[2px] bg-accent opacity-0 group-hover:opacity-100 transition-opacity" />
       <div className="text-[10px] font-mono uppercase tracking-wide text-text-faint">{label}</div>
-      <div className={`mt-1.5 text-[26px] font-semibold tabular-nums font-mono leading-none ${accent ? "text-accent" : ""}`}>
+      <div
+        className={`mt-1.5 text-[26px] font-semibold tabular-nums font-mono leading-none ${accent ? "text-accent" : ""}`}
+      >
         {value}
       </div>
     </div>
@@ -39,7 +41,9 @@ export function Overview() {
                   <div className="font-mono text-[13px] break-all text-text-dim">{status.data.repo_root}</div>
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wide text-text-faint mb-1.5">Last indexed</div>
+                  <div className="text-[10px] font-mono uppercase tracking-wide text-text-faint mb-1.5">
+                    Last indexed
+                  </div>
                   <div className="font-mono text-[13px] text-text-dim">
                     {status.data.last_indexed ? new Date(status.data.last_indexed).toLocaleString() : "never"}
                   </div>
