@@ -1,6 +1,6 @@
-import { PageHeader } from "../components/PageHeader";
-import { Loading, ErrorPanel, Empty } from "../components/StateViews";
-import { useApi } from "../hooks/useApi";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Loading, ErrorPanel, Empty } from "../components/ui/StateViews";
+import { useApi } from "../lib/useApi";
 import { api } from "../api";
 
 export function Feedback() {
@@ -26,7 +26,9 @@ export function Feedback() {
                 <span className="font-mono text-2xl font-semibold tabular-nums text-accent">{helpfulCount}</span>
                 <span className="text-text-dim"> / </span>
                 <span className="font-mono text-2xl font-semibold tabular-nums text-text-dim">{totalCount}</span>
-                <span className="ml-2 font-mono text-[11px] uppercase tracking-wide text-text-faint">marked helpful</span>
+                <span className="ml-2 font-mono text-[11px] uppercase tracking-wide text-text-faint">
+                  marked helpful
+                </span>
               </div>
             )}
 

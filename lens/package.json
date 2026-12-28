@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "prettier --write src vite.config.ts",
+    "format:check": "prettier --check src vite.config.ts",
+    "boundaries": "depcruise src",
+    "check": "npm run lint && npm run format:check && npm run boundaries && npm run build"
   },
   "dependencies": {
     "react": "^19.2.7",
@@ -20,7 +24,9 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
+    "dependency-cruiser": "18.9.0",
     "oxlint": "^1.71.0",
+    "prettier": "3.10.1",
     "tailwindcss": "^4.3.2",
     "typescript": "~6.0.2",
     "vite": "^8.1.1"

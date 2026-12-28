@@ -23,5 +23,11 @@ out/
 .vscode/
 .idea/
 
-# Planning/spec docs — kept local only, not pushed to GitHub
-docs/
+# Planning/spec docs — kept local only, not pushed to GitHub.
+# Exceptions: the setup guide and the files agents need in every session.
+docs/*
+!docs/SETUP.md
+!docs/ARCHITECTURE.md
+!docs/PROGRESS.md
+!docs/MODULE_MAP.md
+!docs/decisions/

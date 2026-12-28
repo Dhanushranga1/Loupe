@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { Loading, ErrorPanel } from "../components/StateViews";
-import { useApi } from "../hooks/useApi";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Loading, ErrorPanel } from "../components/ui/StateViews";
+import { useApi } from "../lib/useApi";
 import { api, type GraphEdge, type GraphNode } from "../api";
 import { ForceGraph, type SimNode } from "../graph/ForceGraph";
 
@@ -176,7 +176,9 @@ function GraphInner({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEdge[] }
             <div className="flex gap-3.5 mb-3">
               <div className="flex-1">
                 <div className="text-[10px] uppercase tracking-wide text-text-faint">Pagerank</div>
-                <div className="mt-0.5 font-mono text-base font-semibold tabular-nums">{selected.pagerank.toFixed(4)}</div>
+                <div className="mt-0.5 font-mono text-base font-semibold tabular-nums">
+                  {selected.pagerank.toFixed(4)}
+                </div>
               </div>
               <div className="flex-1">
                 <div className="text-[10px] uppercase tracking-wide text-text-faint">Lines</div>
@@ -211,7 +213,10 @@ function RelList({ title, items, onPick }: { title: string; items: RelatedSymbol
                 onClick={() => onPick(item.id)}
                 className="flex w-full items-center gap-1.5 truncate rounded px-1.5 py-1 text-left font-mono text-[12px] text-text-dim hover:bg-surface-2 hover:text-text"
               >
-                <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full" style={{ background: colorForModule(item.module) }} />
+                <span
+                  className="h-1.5 w-1.5 flex-shrink-0 rounded-full"
+                  style={{ background: colorForModule(item.module) }}
+                />
                 <span className="truncate">{item.name}</span>
               </button>
             </li>

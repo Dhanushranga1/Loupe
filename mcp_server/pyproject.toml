@@ -45,5 +45,6 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+# Feature slices keep their tests beside their code.
+testpaths = ["tests", "loupe_mcp_server/features"]
 asyncio_mode = "auto"

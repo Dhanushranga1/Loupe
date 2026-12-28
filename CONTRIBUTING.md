@@ -23,6 +23,15 @@ Before opening a PR, run the suites for whichever package(s) you touched, and `l
 
 A monorepo, each package independently installable — see the [README's own layout section](README.md#project-layout) for the full breakdown. In short: `core/` is framework-free (parsing, graph, retrieval, governor), `mcp_server/` exposes it over FastAPI/MCP, `cli/` is the `loupe` command, `scaffold/` is the separate `loupe-new` project generator.
 
+## Structure and checks
+
+[`CLAUDE.md`](CLAUDE.md) says where code goes; it applies to people and agents alike. Set up the checkers once:
+
+```bash
+uv venv tools/.venv && uv pip install --python tools/.venv/bin/python -r tools/requirements.txt
+tools/.venv/bin/pre-commit install
+```
+
 ## Code conventions this project holds itself to
 
 - **Pure function / thin wrapper split.** MCP tools are a pure `*_impl` function plus a thin `@router` HTTP wrapper that only handles request parsing. Keep new tools testable the same way.

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { Loading, ErrorPanel } from "../components/StateViews";
-import { useApi } from "../hooks/useApi";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Loading, ErrorPanel } from "../components/ui/StateViews";
+import { useApi } from "../lib/useApi";
 import { api } from "../api";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -68,10 +68,12 @@ export function Conventions() {
               </div>
               <div className="flex gap-4 text-[12px] text-text-dim">
                 <span>
-                  <span className="font-mono font-semibold text-text">{conventions.data.imports.relative_count}</span> relative
+                  <span className="font-mono font-semibold text-text">{conventions.data.imports.relative_count}</span>{" "}
+                  relative
                 </span>
                 <span>
-                  <span className="font-mono font-semibold text-text">{conventions.data.imports.absolute_count}</span> absolute
+                  <span className="font-mono font-semibold text-text">{conventions.data.imports.absolute_count}</span>{" "}
+                  absolute
                 </span>
               </div>
             </Section>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { Loading, ErrorPanel, Empty } from "../components/StateViews";
-import { useApi } from "../hooks/useApi";
+import { PageHeader } from "../components/ui/PageHeader";
+import { Loading, ErrorPanel, Empty } from "../components/ui/StateViews";
+import { useApi } from "../lib/useApi";
 import { api, type TelemetryEntry } from "../api";
 
 function relativeTime(unixSeconds: number): string {
@@ -135,11 +135,15 @@ export function Telemetry() {
                   <tbody>
                     {rows.map((entry: TelemetryEntry) => (
                       <tr key={entry.log_id} className="border-b border-border last:border-0 hover:bg-surface-2/50">
-                        <td className="whitespace-nowrap px-3 py-2 font-mono text-text-faint">{relativeTime(entry.timestamp)}</td>
+                        <td className="whitespace-nowrap px-3 py-2 font-mono text-text-faint">
+                          {relativeTime(entry.timestamp)}
+                        </td>
                         <td className="whitespace-nowrap px-3 py-2 font-mono font-medium">{entry.tool_name}</td>
                         <td className="max-w-xs truncate px-3 py-2 font-mono text-text-dim">
                           {entry.query_text ?? <span className="italic text-text-faint">—</span>}
-                          {entry.error_code && <span className="ml-2 rounded bg-bad-soft px-1.5 py-0.5 text-bad">{entry.error_code}</span>}
+                          {entry.error_code && (
+                            <span className="ml-2 rounded bg-bad-soft px-1.5 py-0.5 text-bad">{entry.error_code}</span>
+                          )}
                         </td>
                         <td className="whitespace-nowrap px-3 py-2 text-right font-mono tabular-nums text-text-dim">
                           {entry.latency_ms.toFixed(1)}ms

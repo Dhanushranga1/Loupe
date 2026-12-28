@@ -7,6 +7,34 @@ on:
     branches: [main]
 
 jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r tools/requirements.txt
+          python tools/check_architecture.py
+          python tools/module_map.py --check
+          mypy
+          python -m pytest -q tools/tests
+
+  lens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: lens/package-lock.json
+      - run: |
+          cd lens
+          npm ci
+          npm run check
+
   core:
     runs-on: ubuntu-latest
     steps:

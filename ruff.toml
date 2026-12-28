@@ -1,0 +1,8 @@
+line-length = 120
+target-version = "py311"
+extend-exclude = ["**/fixtures/**"]
+
+[lint]
+# Bug-finding rules only. Style rules (E, I, UP) join after the one-off
+# formatting commit; see docs/PROGRESS.md.
+select = ["F", "B"]
