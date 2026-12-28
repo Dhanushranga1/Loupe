@@ -61,6 +61,15 @@ Allowed imports between these are listed in `tools/boundaries.py`.
 - `lens/src`: `components/ui/` and `lib/` are shared; `pages/`, `components/`,
   `hooks/`, `graph/ForceGraph.ts` and `api.ts` await migration to `features/`.
 
+## agents/loupe_agents
+Token-budgeted coding agents (decision 0009). Built in slices; so far:
+- `llm/`: message types, a `ChatClient` interface, a Groq client, a scripted
+  fake for tests, and `MeteredClient`, which checks every call against a ledger.
+- `ledger/`: `TokenLedger` (hard budget, per-role totals) and a usage log that
+  stores counts only.
+Next: a Loupe-backed context builder, sandboxed tools, then the planner,
+implementer and reviewer loop. Agents read code only as symbols from the server.
+
 ## Agent harness
 Agents forget between chats and drift under pressure. The harness answers both:
 put the right context in front of them, and let tools, not memory, enforce rules.

@@ -22,6 +22,12 @@ def test_core_layering_is_one_directional() -> None:
     assert not forbidden("core/loupe_core/graph/x.py", "from loupe_core.parsing.schema import Symbol")
 
 
+def test_agents_may_not_import_the_server_and_nothing_imports_agents() -> None:
+    assert forbidden("agents/loupe_agents/llm/x.py", "from loupe_mcp_server.config import load_config")
+    assert forbidden("core/loupe_core/graph/x.py", "import loupe_agents")
+    assert not forbidden("agents/loupe_agents/llm/x.py", "from loupe_core.parsing.schema import Symbol")
+
+
 def test_server_features_cannot_import_each_other_even_relatively() -> None:
     path = "mcp_server/loupe_mcp_server/features/search/service.py"
     assert forbidden(path, "from ..ledger import service")

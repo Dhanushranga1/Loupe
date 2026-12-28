@@ -31,3 +31,7 @@ docs/*
 !docs/PROGRESS.md
 !docs/MODULE_MAP.md
 !docs/decisions/
+
+# Secrets
+.env
+.env.*

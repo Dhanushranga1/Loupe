@@ -12,7 +12,7 @@ lines must read both before starting:
 
 Read when relevant: `docs/MODULE_MAP.md` (find existing code before writing new),
 `docs/decisions/` (before changing a design choice), and the `CLAUDE.md` inside
-`core/`, `mcp_server/` or `lens/`.
+`core/`, `mcp_server/`, `agents/` or `lens/`.
 
 ## Packages
 | Path | Package | May import |
@@ -21,6 +21,7 @@ Read when relevant: `docs/MODULE_MAP.md` (find existing code before writing new)
 | `mcp_server/` | `loupe_mcp_server`: FastAPI + MCP | `loupe_core` |
 | `cli/` | `loupe_cli`: the `loupe` command | `loupe_core`, `loupe_mcp_server` |
 | `scaffold/` | `loupe_scaffold`: `loupe-new` generator | `loupe_core` |
+| `agents/` | `loupe_agents`: token-budgeted coding agents | HTTP to the server, `loupe_core` types |
 | `lens/` | Vite + React + Tailwind dashboard | HTTP only |
 
 ## Where does X go?
@@ -33,6 +34,7 @@ Read when relevant: `docs/MODULE_MAP.md` (find existing code before writing new)
 | CLI command | `cli/loupe_cli/commands/<command>.py` |
 | Dashboard page | `lens/src/features/<page>/`: `components/`, `hooks/`, `api.ts`, `types.ts` |
 | Shared UI piece | `lens/src/components/ui/` |
+| Model client, agent role or token accounting | `agents/loupe_agents/<area>/` |
 | FastAPI-specific static analysis | `core/loupe_core/adapters/fastapi/` |
 
 Start a new feature with `/new-feature`; do not create its folders by hand.
