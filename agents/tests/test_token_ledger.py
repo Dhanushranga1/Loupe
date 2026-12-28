@@ -32,7 +32,12 @@ def test_log_records_counts_and_never_text(tmp_path: Path) -> None:
     log = tmp_path / "logs" / "run.jsonl"
     TokenLedger(1000, log).record("reviewer", Usage(7, 3), model="m")
     entry = json.loads(log.read_text())
-    assert (entry["role"], entry["model"], entry["prompt_tokens"], entry["completion_tokens"]) == ("reviewer", "m", 7, 3)
+    assert (entry["role"], entry["model"], entry["prompt_tokens"], entry["completion_tokens"]) == (
+        "reviewer",
+        "m",
+        7,
+        3,
+    )
     assert set(entry) == {"timestamp", "role", "model", "prompt_tokens", "completion_tokens"}
 
 

@@ -62,13 +62,16 @@ Allowed imports between these are listed in `tools/boundaries.py`.
   `hooks/`, `graph/ForceGraph.ts` and `api.ts` await migration to `features/`.
 
 ## agents/loupe_agents
-Token-budgeted coding agents (decision 0009). Built in slices; so far:
-- `llm/`: message types, a `ChatClient` interface, a Groq client, a scripted
-  fake for tests, and `MeteredClient`, which checks every call against a ledger.
-- `ledger/`: `TokenLedger` (hard budget, per-role totals) and a usage log that
-  stores counts only.
-Next: a Loupe-backed context builder, sandboxed tools, then the planner,
-implementer and reviewer loop. Agents read code only as symbols from the server.
+Token-budgeted coding agents (decisions 0009, 0010). Built in slices; so far:
+- `llm/`: message types, a `ChatClient` interface, a Groq client, a scripted fake
+  for tests, and `MeteredClient`, which checks every call against a ledger.
+- `ledger/`: `TokenLedger` (hard budget, per-role totals) and a counts-only log.
+- `context/`: an HTTP client for a running Loupe server, a builder that fetches
+  exact symbols under a token cap, and the whole-file baseline it is compared to.
+- `measure/`: replays tasks from git history against throwaway servers and
+  writes the comparison to `benchmarks/results/`. Run:
+  `python -m loupe_agents.measure --repo . --server-python <python with Loupe> --workdir <dir>`.
+Next: iterative retrieval driven by a planner, sandboxed tools, then the loop.
 
 ## Agent harness
 Agents forget between chats and drift under pressure. The harness answers both:

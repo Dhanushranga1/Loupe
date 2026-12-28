@@ -8,3 +8,5 @@
   environment only, and are never logged or put in an error message.
 - Tests use `FakeClient` or `httpx.MockTransport`. They never need a key.
 - Run: `cd agents && ../tools/.venv/bin/python -m pytest`.
+- Measure context strategies: `python -m loupe_agents.measure` (see ARCHITECTURE).
+  The pass/fail rule is fixed in `measure/metrics.py`; never change it to fit results.
