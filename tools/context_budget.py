@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 ROOT_BUDGETS = {"CLAUDE.md": 100, "docs/ARCHITECTURE.md": 150, "docs/PROGRESS.md": 80}
-NESTED_GUIDES = ["core/CLAUDE.md", "mcp_server/CLAUDE.md", "lens/CLAUDE.md"]
+NESTED_GUIDES = ["core/CLAUDE.md", "mcp_server/CLAUDE.md", "lens/CLAUDE.md", "agents/CLAUDE.md"]
 NESTED_BUDGET = 40
 
 

@@ -8,9 +8,14 @@
 - Tooling: ruff (bug rules), mypy strict on adopted directories, Prettier,
   dependency-cruiser, pre-commit config, CI jobs.
 - Lens shared code moved to `components/ui/` and `lib/`.
+- Harness merged to main (PR #1); all CI jobs passed. Default models cached;
+  full test run green: core 365, mcp_server 189, cli 36, scaffold 54.
 
 ## In progress
-- Nothing.
+- Agents (decision 0009), slice 1 of 6 built: client interface, Groq client,
+  fake client, token ledger. Next slices: Loupe-backed context builder with a
+  token measurement harness (a gate: report before building further), reviewer
+  agent, sandboxed tools, planner/implementer loop, end-to-end benchmark.
 
 ## Next (in order)
 1. Fix the three core layering violations and the duplicated helpers
@@ -36,8 +41,8 @@ Each package has its own venv, so this repeats.
   venv suggests this is wrong on Linux; verify and correct.
 
 ## Verification state
-- Harness checks, mypy, harness tests (17) and `npm run check`: pass.
-- scaffold: 54 passed. core: 313 passed, 52 errored offline.
-- mcp_server: 61 passed, 12 failed, 116 errored offline (embedding models not
-  cached); identical failing tests before the harness changes.
-- cli: not run. CI changes: not yet run on GitHub.
+- core 365, mcp_server 189, cli 36, scaffold 54 passed; agents 12; harness 18.
+- mcp_server and cli ran from core's venv plus the server packages, not from
+  the per-package venvs in docs/SETUP.md (those venvs do not exist locally).
+- A live server indexed this repo (1294 symbols) and answered search queries.
+- The Groq client is tested against a mock transport only; no live call yet.

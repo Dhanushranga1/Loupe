@@ -22,10 +22,12 @@ CORE_ALLOWED = {
 
 # Top-level packages each distribution must never import.
 PACKAGE_FORBIDDEN = {
-    "loupe_core": {"loupe_mcp_server", "loupe_cli", "loupe_scaffold", "fastapi", "mcp"},
-    "loupe_mcp_server": {"loupe_cli", "loupe_scaffold"},
-    "loupe_cli": {"loupe_scaffold"},
-    "loupe_scaffold": {"loupe_mcp_server", "loupe_cli"},
+    "loupe_core": {"loupe_mcp_server", "loupe_cli", "loupe_scaffold", "loupe_agents", "fastapi", "mcp"},
+    "loupe_mcp_server": {"loupe_cli", "loupe_scaffold", "loupe_agents"},
+    "loupe_cli": {"loupe_scaffold", "loupe_agents"},
+    "loupe_scaffold": {"loupe_mcp_server", "loupe_cli", "loupe_agents"},
+    # Agents talk to a running Loupe server over HTTP, so no server or CLI code.
+    "loupe_agents": {"loupe_mcp_server", "loupe_cli", "loupe_scaffold", "fastapi", "mcp"},
 }
 
 

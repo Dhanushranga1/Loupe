@@ -19,6 +19,7 @@ SOURCE_ROOTS = (
     "mcp_server/loupe_mcp_server/",
     "cli/loupe_cli/",
     "scaffold/loupe_scaffold/",
+    "agents/loupe_agents/",
     "lens/src/",
     "tools/",
 )

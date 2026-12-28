@@ -14,7 +14,8 @@ ALLOWED_LOCATIONS = [
     re.compile(pattern)
     for pattern in (
         rf"core/loupe_core/(__init__\.py|({_CORE})/.+\.py)",
-        r"(core|mcp_server|cli|scaffold)/tests/.+\.py",
+        r"(core|mcp_server|cli|scaffold|agents)/tests/.+\.py",
+        r"agents/loupe_agents/(__init__\.py|[a-z_]+/[a-z_]+\.py)",
         r"core/scripts/[^/]+\.py",
         rf"{_SERVER}/(__init__|main)\.py",
         rf"{_SERVER}/(shared|indexing)/.+\.py",
