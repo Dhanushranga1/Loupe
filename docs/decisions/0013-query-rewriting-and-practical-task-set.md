@@ -1,6 +1,6 @@
 # 0013: Query rewriting, tested on hand-written tasks (proposal, written before any code)
 
-**Status:** proposed; implementation waits for approval.
+**Status:** approved and run once (result below).
 
 **Context:** A practical check (progress checklist, 2026-12-30) showed Loupe finds the
 right code when a task uses the code's own words, and finds nothing when the task is in
@@ -58,3 +58,43 @@ is evidence, not proof.
 **Files (if approved):** `agents/loupe_agents/context/rewrite.py` (prompt, parse, merge),
 `context/grep_baseline.py`, a task-set file `agents/loupe_agents/measure/practical_tasks.py`,
 a runner option `--practical`, tests with `FakeClient`.
+
+## Update: result (2026-12-30)
+
+Run once on the tree at `ce995f9`, which has neither the implementation nor the task
+file, so neither could leak into retrieval or the baselines. Output:
+`benchmarks/results/*-practical-tasks-official.{md,json}`.
+
+| Strategy | Mean tokens | Targets found (of 13) |
+|---|---|---|
+| whole_files | 43,831 | 0 |
+| grep_defs | 29,119 | 0 |
+| loupe (single shot) | 2,246 | 5 |
+| loupe_files | 9,562 | 8 |
+| loupe_rewrite | 9,941 | 9 |
+
+**Verdict by the rule written above: FAIL.** `loupe_rewrite` found 1 more target than
+`loupe_files`; the rule required 3. Tokens and recall against both baselines were met
+(34% and 23% of their tokens). The prompt was not changed afterwards.
+
+What the numbers say:
+- The rewrite step is not worth its model call as designed: +1 target for about 380
+  extra tokens. The only gain was `load_config`.
+- Loupe (any variant) is far ahead of both baselines here, but both baselines found
+  nothing: they rank files by word counts and pick test files, whose names echo the task.
+  They are weak opponents, so this says little about a competent human or agent using grep.
+- Four targets were found by no strategy: `classify_intent`/`detect_symbol_reference`,
+  `compute_churn_scores`, `find_dead_code`.
+
+Exploratory, after seeing the results (not part of the verdict):
+- The model's queries were reasonable ("dead code", "unreferenced function"). For
+  "dead code" the server ranks `find_dead_code` second, yet the merged context lacked
+  its source. So at least one miss is lost after retrieval (merging, expansion or the
+  token cap), not in the query. Not yet diagnosed.
+- A shared session was ruled out: the single-shot results are identical with a fresh
+  session per task (5 of 13).
+- Other misses: "recently modified functions" and "function naming mismatch" do not
+  surface the target at all, so wording still matters there.
+
+Next (needs a new decision and new tasks): diagnose where a correctly ranked symbol is
+dropped before it reaches the context, since that is cheaper to fix than retrieval.
