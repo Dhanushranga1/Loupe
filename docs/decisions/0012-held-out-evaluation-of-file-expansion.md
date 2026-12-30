@@ -22,3 +22,31 @@ Writing the protocol down first, and committing it before the run, is what makes
 the outcome mean something either way.
 **Caveat:** The tasks come from one repository. A pass here shows the idea works on
 this project's history, not on other codebases.
+
+## Update: result (2026-12-30)
+
+Run once, as written: 19 tasks older than `24eb7ec965`, 10 of them scorable
+(`benchmarks/results/20261230T083224Z-agent-context-heldout-files6-cap20000-official.md`).
+
+| Strategy | Tokens | Share of baseline | Symbol recall | Share of baseline recall | Verdict |
+|---|---|---|---|---|---|
+| whole_files (baseline) | 13,588 | 100% | 26% | 100% | |
+| loupe (single shot, top 10) | 2,025 | 15% | 14% | 54% | FAIL |
+| loupe_files (this decision) | 8,678 | 64% | 27% | 101% | PASS |
+
+By the rule written above, `loupe_files` passes. The configuration was not changed.
+
+How much to trust it:
+- The token margin is narrow: 64% against a limit of 70%. The saving is about a
+  third, not the 85% seen with single-shot retrieval.
+- Per task, on the 10 scorable tasks, `loupe_files` had higher symbol recall than
+  the baseline on 3, lower on 2, equal on 5 (four of the ties were 0 for both).
+  The pass rests on a few tasks.
+- The baseline is weak here (26% recall; older, smaller files), which makes the
+  80% bar easier to clear.
+- Absolute recall is low (27%): most changed symbols are still not in context.
+- One repository, 10 scorable tasks. This shows the idea can work on this
+  project's history, not that it generalises.
+
+Not decided: whether `loupe_files` becomes a default. That needs a new decision
+and fresh tasks, and a second metric (file-level recall) agreed before it is run.

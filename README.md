@@ -22,7 +22,7 @@ It can, but only if Claude uses it well.
 
 So the tools are cheap when used precisely, and the open problem is getting agents to use them that way. The `agents/` package is an attempt at that: agents that can only read code through Loupe.
 
-A measurement over this repo's own history points the same way. Given only a one-line task description, Loupe built context about 15 times smaller than reading the best-matching files, but it contained the changed functions far less often (24% against 67%). One search is not enough, so the agents are being built to do several specific lookups instead.
+A measurement over this repo's own history points the same way. Given only a one-line task description, Loupe built context about 15 times smaller than reading the best-matching files, but it contained the changed functions far less often (24% against 67%). A first agent that does several lookups moved this only from 24% to 27% recall, so the problem is deeper than query wording and is still being investigated.
 
 ## Quick start
 

@@ -14,8 +14,16 @@
 ## In progress
 - Agents (decisions 0009, 0010). Slices 1 and 2 built. The slice 2 gate FAILED:
   Loupe context was 7% of the baseline's tokens but had the changed symbols 24%
-  of the time vs 67%. Next: a planner that issues several specific lookups, then
-  re-run the same gate. Then reviewer agent, sandboxed tools, implementer loop.
+  of the time vs 67%. Slice 3 (lookup agent, `roles/`, `tools/`) is built and
+  measured: recall 27%, 17% of baseline tokens; gate FAILED again. Miss analysis
+  is decision 0011 (task text does not name the code). `top_k` 25 with cap 6000 reached 34%
+  symbol and 89% file recall at 13% of tokens (still FAIL). File expansion (`context/expand.py`)
+  reached 53% symbol recall at 31% of tokens, 79% of baseline recall (need 80%),
+  exploratory only. Held-out run (decision 0012, pre-registered): `loupe_files` PASSED
+  (64% of baseline tokens, 101% of baseline recall; 27% vs 26% symbol recall; 10 scorable
+  tasks, narrow margin). Next: decide on a second metric (owner) and whether `loupe_files`
+  becomes a default (new decision, fresh tasks) before the reviewer agent and sandboxed tools.
+- HyDE is inert: nothing sets `app.state.hyde_llm_client` (see mcp_tools.py).
 
 ## Next (in order)
 1. Fix the three core layering violations and the duplicated helpers
