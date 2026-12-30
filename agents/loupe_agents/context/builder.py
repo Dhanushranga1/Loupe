@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 from .server import Fetched, LoupeServer, SymbolHit
 from .types import ContextBundle, TokenCounter
 
@@ -26,13 +28,20 @@ def _render(sections: list[str], outlined: list[SymbolHit]) -> str:
 def build_context(
     task: str, server: LoupeServer, token_cap: int, count_tokens: TokenCounter, top_k: int = DEFAULT_TOP_K
 ) -> ContextBundle:
-    """Full source for the best matches that fit under `token_cap`, then one signature
-    line for every other match, so the agent can still see what exists and ask for more.
+    """One search for the whole task, then `build_from_hits`."""
+    return build_from_hits(server.search(task, top_k), server, token_cap, count_tokens)
+
+
+def build_from_hits(
+    hits: Sequence[SymbolHit], server: LoupeServer, token_cap: int, count_tokens: TokenCounter
+) -> ContextBundle:
+    """Full source for the best hits that fit under `token_cap`, then one signature
+    line for every other hit, so the agent can still see what exists and ask for more.
     """
     included: list[tuple[SymbolHit, Fetched]] = []
     leftovers: list[SymbolHit] = []
     budget_spent = False
-    for hit in server.search(task, top_k):
+    for hit in hits:
         fetched = None if budget_spent else server.fetch(hit.id)
         budget_spent = budget_spent or (fetched is not None and fetched.kind == "denied")
         sections = [_section(h, f) for h, f in included]

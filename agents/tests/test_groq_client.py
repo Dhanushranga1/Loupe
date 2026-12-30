@@ -133,3 +133,46 @@ def test_network_failures_are_retried_then_reported() -> None:
 def test_negative_retry_count_is_rejected() -> None:
     with pytest.raises(ValueError, match="negative"):
         GroqClient("k", "m", max_retries=-1)
+
+
+def test_an_unknown_tool_400_becomes_a_tool_call_rejection_naming_the_tool() -> None:
+    import json
+
+    from loupe_agents.llm.client import ToolCallRejected
+
+    body = {
+        "error": {"code": "tool_use_failed", "failed_generation": json.dumps({"name": "open_file", "arguments": {}})}
+    }
+    client = make_client(lambda request: httpx.Response(400, json=body))
+    with pytest.raises(ToolCallRejected) as caught:
+        client.chat([Message("user", "hi")])
+    assert caught.value.tool_name == "open_file"
+
+
+def test_retries_are_reported_with_the_status_and_the_wait() -> None:
+    seen: list[tuple[int, str, float]] = []
+    replies = iter([httpx.Response(429, headers={"retry-after": "3"}), httpx.Response(200, json=OK_BODY)])
+    client = GroqClient(
+        "key",
+        "m",
+        http=httpx.Client(transport=httpx.MockTransport(lambda r: next(replies))),
+        sleep=lambda s: None,
+        on_retry=lambda attempt, status, wait: seen.append((attempt, status, wait)),
+    )
+    client.chat([Message("user", "hi")])
+    assert seen == [(1, "429", 3.0)]
+
+
+def test_reasoning_effort_is_sent_only_when_set() -> None:
+    sent: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json=OK_BODY)
+
+    http = httpx.Client(transport=httpx.MockTransport(handler))
+    GroqClient("k", "m", http=http).chat([Message("user", "hi")])
+    GroqClient.from_env({"GROQ_API_KEY": "k", "GROQ_MODEL": "m", "GROQ_REASONING_EFFORT": "low"}, http=http).chat(
+        [Message("user", "hi")]
+    )
+    assert "reasoning_effort" not in sent[0] and sent[1]["reasoning_effort"] == "low"
