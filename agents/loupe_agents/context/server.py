@@ -66,9 +66,17 @@ class LoupeServer:
     def fetch(self, symbol_id: str) -> Fetched:
         return _parse_fetched(self._get("/get_symbol", {"symbol_id": symbol_id}))
 
-    def symbol_ids_in(self, file_path: str) -> list[str]:
+    def outline(self, file_path: str) -> list[SymbolHit]:
+        """Every symbol in one file, signatures only (the server's cheap `compact` mode)."""
         groups = self._get("/list_symbols", {"path_or_glob": file_path, "detail": "compact"})
-        return [symbol["id"] for group in groups for symbol in group["symbols"]]
+        return [
+            SymbolHit(sym["id"], sym["name"], group["file_path"], sym["lines"][0], sym["lines"][1], sym["sig"])
+            for group in groups
+            for sym in group["symbols"]
+        ]
+
+    def symbol_ids_in(self, file_path: str) -> list[str]:
+        return [hit.id for hit in self.outline(file_path)]
 
     def wait_until_ready(
         self,

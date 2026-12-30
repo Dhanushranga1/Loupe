@@ -1,7 +1,7 @@
 """Per-task results, their summary, and the pass/fail rule for the Loupe context builder.
 
 The rule is fixed here, before any real numbers exist, so it cannot be bent to fit them:
-the Loupe strategy passes only if its mean tokens are at most 70% of the baseline's AND
+a Loupe strategy passes only if its mean tokens (context plus the strategy's own model calls) are at most 70% of the baseline's AND
 its mean symbol recall is at least 80% of the baseline's.
 """
 
@@ -22,6 +22,7 @@ class TaskResult:
     tokens: int
     symbol_recall: float | None  # None when no ground-truth symbol exists in the indexed snapshot
     file_recall: float | None
+    llm_tokens: int = 0  # the strategy's own model calls; already included in `tokens`
 
 
 @dataclass(frozen=True)
@@ -31,6 +32,7 @@ class StrategySummary:
     mean_symbol_recall: float | None
     recall_tasks: int
     mean_file_recall: float | None
+    mean_llm_tokens: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -56,7 +58,12 @@ def summarize(results: list[TaskResult]) -> dict[str, StrategySummary]:
         symbol = [r.symbol_recall for r in rows if r.symbol_recall is not None]
         files = [r.file_recall for r in rows if r.file_recall is not None]
         summaries[strategy] = StrategySummary(
-            len(rows), mean(r.tokens for r in rows), _mean_or_none(symbol), len(symbol), _mean_or_none(files)
+            len(rows),
+            mean(r.tokens for r in rows),
+            _mean_or_none(symbol),
+            len(symbol),
+            _mean_or_none(files),
+            mean(r.llm_tokens for r in rows),
         )
     return summaries
 

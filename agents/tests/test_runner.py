@@ -70,3 +70,12 @@ def test_running_server_fails_fast_when_the_process_dies(tmp_path: Path, monkeyp
     with pytest.raises(LoupeServerError, match="exited"):
         with running_server(sys.executable, tmp_path, tmp_path / "server.log"):
             pass
+
+
+def test_older_than_keeps_only_tasks_after_the_pinned_commit() -> None:
+    from loupe_agents.measure.runner import MeasurementTask, tasks_older_than
+
+    tasks = [MeasurementTask(sha, "d", (), ()) for sha in ("c3333", "b2222", "a1111", "z0000")]
+    assert [t.commit for t in tasks_older_than(tasks, "b2222")] == ["a1111", "z0000"]
+    with pytest.raises(ValueError):
+        tasks_older_than(tasks, "nope")

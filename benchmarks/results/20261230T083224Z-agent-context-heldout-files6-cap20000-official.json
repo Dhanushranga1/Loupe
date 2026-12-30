@@ -1,0 +1,554 @@
+{
+  "token_cap": 20000,
+  "verdicts": {
+    "loupe": {
+      "passed": false,
+      "reason": "tokens 15% of baseline (limit 70%), recall 54% of baseline (need 80%)"
+    },
+    "loupe_files": {
+      "passed": true,
+      "reason": "tokens 64% of baseline (limit 70%), recall 101% of baseline (need 80%)"
+    }
+  },
+  "summaries": {
+    "loupe": {
+      "tasks": 19,
+      "mean_tokens": 2024.842105263158,
+      "mean_symbol_recall": 0.14285714285714285,
+      "recall_tasks": 10,
+      "mean_file_recall": 0.2590909090909091,
+      "mean_llm_tokens": 0
+    },
+    "loupe_files": {
+      "tasks": 19,
+      "mean_tokens": 8678.315789473685,
+      "mean_symbol_recall": 0.26587301587301587,
+      "recall_tasks": 10,
+      "mean_file_recall": 0.2590909090909091,
+      "mean_llm_tokens": 0
+    },
+    "whole_files": {
+      "tasks": 19,
+      "mean_tokens": 13588.263157894737,
+      "mean_symbol_recall": 0.2630952380952381,
+      "recall_tasks": 10,
+      "mean_file_recall": 0.22467532467532467,
+      "mean_llm_tokens": 0
+    }
+  },
+  "tasks": [
+    {
+      "commit": "ca30f82e51",
+      "description": "Build Phase 13: the target-project build ledger",
+      "strategy": "loupe",
+      "tokens": 3556,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "ca30f82e51",
+      "description": "Build Phase 13: the target-project build ledger",
+      "strategy": "whole_files",
+      "tokens": 33824,
+      "symbol_recall": 0.25,
+      "file_recall": 0.5714285714285714,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "ca30f82e51",
+      "description": "Build Phase 13: the target-project build ledger",
+      "strategy": "loupe_files",
+      "tokens": 15789,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "8e652e51a4",
+      "description": "Build Scaffold's brick/compose system (Phase 12, docs/loupe-scaffold.md)",
+      "strategy": "loupe",
+      "tokens": 4483,
+      "symbol_recall": null,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "8e652e51a4",
+      "description": "Build Scaffold's brick/compose system (Phase 12, docs/loupe-scaffold.md)",
+      "strategy": "whole_files",
+      "tokens": 35976,
+      "symbol_recall": null,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "8e652e51a4",
+      "description": "Build Scaffold's brick/compose system (Phase 12, docs/loupe-scaffold.md)",
+      "strategy": "loupe_files",
+      "tokens": 19398,
+      "symbol_recall": null,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "41f608bcf2",
+      "description": "Build HyDE as the experimental gate's first module (Part 2)",
+      "strategy": "loupe",
+      "tokens": 1828,
+      "symbol_recall": 0.0,
+      "file_recall": 0.2,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "41f608bcf2",
+      "description": "Build HyDE as the experimental gate's first module (Part 2)",
+      "strategy": "whole_files",
+      "tokens": 28698,
+      "symbol_recall": 0.6666666666666666,
+      "file_recall": 0.4,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "41f608bcf2",
+      "description": "Build HyDE as the experimental gate's first module (Part 2)",
+      "strategy": "loupe_files",
+      "tokens": 10552,
+      "symbol_recall": 0.0,
+      "file_recall": 0.2,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "46c644cddf",
+      "description": "Build the experimental gate (Part 1 of experimental-gate-and-hyde.md)",
+      "strategy": "loupe",
+      "tokens": 4273,
+      "symbol_recall": 0.0,
+      "file_recall": 0.5,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "46c644cddf",
+      "description": "Build the experimental gate (Part 1 of experimental-gate-and-hyde.md)",
+      "strategy": "whole_files",
+      "tokens": 30697,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "46c644cddf",
+      "description": "Build the experimental gate (Part 1 of experimental-gate-and-hyde.md)",
+      "strategy": "loupe_files",
+      "tokens": 17812,
+      "symbol_recall": 0.5,
+      "file_recall": 0.5,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d6af7d34ed",
+      "description": "Finish compute profiles: loupe init GPU prompting + fix update_index dim bug",
+      "strategy": "loupe",
+      "tokens": 4712,
+      "symbol_recall": 0.42857142857142855,
+      "file_recall": 0.75,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d6af7d34ed",
+      "description": "Finish compute profiles: loupe init GPU prompting + fix update_index dim bug",
+      "strategy": "whole_files",
+      "tokens": 32890,
+      "symbol_recall": 0.7142857142857143,
+      "file_recall": 0.5,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d6af7d34ed",
+      "description": "Finish compute profiles: loupe init GPU prompting + fix update_index dim bug",
+      "strategy": "loupe_files",
+      "tokens": 17475,
+      "symbol_recall": 0.7142857142857143,
+      "file_recall": 0.75,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "6a883ef612",
+      "description": "Fix three real bugs found by indexing an unrelated real codebase",
+      "strategy": "loupe",
+      "tokens": 1863,
+      "symbol_recall": 0.0,
+      "file_recall": 0.2,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "6a883ef612",
+      "description": "Fix three real bugs found by indexing an unrelated real codebase",
+      "strategy": "whole_files",
+      "tokens": 7081,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "6a883ef612",
+      "description": "Fix three real bugs found by indexing an unrelated real codebase",
+      "strategy": "loupe_files",
+      "tokens": 12211,
+      "symbol_recall": 0.1111111111111111,
+      "file_recall": 0.2,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "f0b8cea210",
+      "description": "Redesign Lens dashboard: instrument-panel visual identity",
+      "strategy": "loupe",
+      "tokens": 1169,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "f0b8cea210",
+      "description": "Redesign Lens dashboard: instrument-panel visual identity",
+      "strategy": "whole_files",
+      "tokens": 8403,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "f0b8cea210",
+      "description": "Redesign Lens dashboard: instrument-panel visual identity",
+      "strategy": "loupe_files",
+      "tokens": 2307,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "945aae7214",
+      "description": "Add Loupe Scaffold's elicitation engine",
+      "strategy": "loupe",
+      "tokens": 1930,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "945aae7214",
+      "description": "Add Loupe Scaffold's elicitation engine",
+      "strategy": "whole_files",
+      "tokens": 14449,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "945aae7214",
+      "description": "Add Loupe Scaffold's elicitation engine",
+      "strategy": "loupe_files",
+      "tokens": 10819,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "2e9b395c4e",
+      "description": "Implement E4: auto-derived conventions",
+      "strategy": "loupe",
+      "tokens": 1164,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "2e9b395c4e",
+      "description": "Implement E4: auto-derived conventions",
+      "strategy": "whole_files",
+      "tokens": 12269,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "2e9b395c4e",
+      "description": "Implement E4: auto-derived conventions",
+      "strategy": "loupe_files",
+      "tokens": 4530,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "a3c410c834",
+      "description": "Implement E3: human feedback loop",
+      "strategy": "loupe",
+      "tokens": 1819,
+      "symbol_recall": 0.0,
+      "file_recall": 0.2,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "a3c410c834",
+      "description": "Implement E3: human feedback loop",
+      "strategy": "whole_files",
+      "tokens": 6686,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "a3c410c834",
+      "description": "Implement E3: human feedback loop",
+      "strategy": "loupe_files",
+      "tokens": 8398,
+      "symbol_recall": 0.3333333333333333,
+      "file_recall": 0.2,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "a1700d8bbc",
+      "description": "Implement E2: test-to-code linkage",
+      "strategy": "loupe",
+      "tokens": 1891,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "a1700d8bbc",
+      "description": "Implement E2: test-to-code linkage",
+      "strategy": "whole_files",
+      "tokens": 9807,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "a1700d8bbc",
+      "description": "Implement E2: test-to-code linkage",
+      "strategy": "loupe_files",
+      "tokens": 6400,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "bbda3e0ef5",
+      "description": "Implement E1: blast-radius / impact analysis",
+      "strategy": "loupe",
+      "tokens": 1187,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "bbda3e0ef5",
+      "description": "Implement E1: blast-radius / impact analysis",
+      "strategy": "whole_files",
+      "tokens": 7423,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "bbda3e0ef5",
+      "description": "Implement E1: blast-radius / impact analysis",
+      "strategy": "loupe_files",
+      "tokens": 10632,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "89cb72d9d9",
+      "description": "Implement Phase 3: token governor completes resource allocation",
+      "strategy": "loupe",
+      "tokens": 1895,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "89cb72d9d9",
+      "description": "Implement Phase 3: token governor completes resource allocation",
+      "strategy": "whole_files",
+      "tokens": 5179,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "89cb72d9d9",
+      "description": "Implement Phase 3: token governor completes resource allocation",
+      "strategy": "loupe_files",
+      "tokens": 8938,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "354bdfce5b",
+      "description": "Implement Phase 2: RRF fusion completes hybrid retrieval",
+      "strategy": "loupe",
+      "tokens": 1574,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "354bdfce5b",
+      "description": "Implement Phase 2: RRF fusion completes hybrid retrieval",
+      "strategy": "whole_files",
+      "tokens": 4988,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "354bdfce5b",
+      "description": "Implement Phase 2: RRF fusion completes hybrid retrieval",
+      "strategy": "loupe_files",
+      "tokens": 6286,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "dd76422646",
+      "description": "Implement Phase 2 retrieval foundations: lexical and semantic search",
+      "strategy": "loupe",
+      "tokens": 1662,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "dd76422646",
+      "description": "Implement Phase 2 retrieval foundations: lexical and semantic search",
+      "strategy": "whole_files",
+      "tokens": 9314,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "dd76422646",
+      "description": "Implement Phase 2 retrieval foundations: lexical and semantic search",
+      "strategy": "loupe_files",
+      "tokens": 6793,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d69b582950",
+      "description": "Implement Phase 1: symbol graph construction",
+      "strategy": "loupe",
+      "tokens": 1601,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d69b582950",
+      "description": "Implement Phase 1: symbol graph construction",
+      "strategy": "whole_files",
+      "tokens": 5502,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d69b582950",
+      "description": "Implement Phase 1: symbol graph construction",
+      "strategy": "loupe_files",
+      "tokens": 3371,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "f563ffebc4",
+      "description": "Fix: exclude nested/closure functions from symbol extraction",
+      "strategy": "loupe",
+      "tokens": 1865,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "f563ffebc4",
+      "description": "Fix: exclude nested/closure functions from symbol extraction",
+      "strategy": "whole_files",
+      "tokens": 4991,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "f563ffebc4",
+      "description": "Fix: exclude nested/closure functions from symbol extraction",
+      "strategy": "loupe_files",
+      "tokens": 3177,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "39b4a28b95",
+      "description": "Implement Phase 0: AST extraction foundations",
+      "strategy": "loupe",
+      "tokens": 0,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "39b4a28b95",
+      "description": "Implement Phase 0: AST extraction foundations",
+      "strategy": "whole_files",
+      "tokens": 0,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "39b4a28b95",
+      "description": "Implement Phase 0: AST extraction foundations",
+      "strategy": "loupe_files",
+      "tokens": 0,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "349ba89585",
+      "description": "Remove docs/ from the repository",
+      "strategy": "loupe",
+      "tokens": 0,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "349ba89585",
+      "description": "Remove docs/ from the repository",
+      "strategy": "whole_files",
+      "tokens": 0,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "349ba89585",
+      "description": "Remove docs/ from the repository",
+      "strategy": "loupe_files",
+      "tokens": 0,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    }
+  ]
+}

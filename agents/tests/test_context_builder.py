@@ -1,6 +1,6 @@
 from loupe_agents.context.builder import build_context
 
-from .helpers import count_words, fake_server, hit
+from .helpers import compact, count_words, fake_server, hit
 
 SMALL = {"source": "def f(): return 1", "already_resident": False}
 BIG = {"source": " ".join(["word"] * 200), "already_resident": False}
@@ -51,3 +51,25 @@ def test_after_a_budget_denial_no_more_symbols_are_fetched() -> None:
     assert fetched_ids == ["a"]
     assert bundle.full_symbol_ids == ()
     assert "def g()" in bundle.text
+
+
+def test_file_siblings_follow_the_hits_and_skip_duplicates() -> None:
+    from loupe_agents.context.expand import with_file_siblings
+
+    server = fake_server([hit("a")], {}, {"core/a.py": [compact("a"), compact("b", "g"), compact("c", "h")]})
+    hits = server.search("anything")
+    widened = with_file_siblings(hits, server, max_files=1)
+    assert [h.id for h in widened] == ["a", "b", "c"]
+    assert [h.id for h in with_file_siblings(hits, server, max_files=0)] == ["a"]
+
+
+def test_test_files_are_not_expanded() -> None:
+    from loupe_agents.context.expand import with_file_siblings
+
+    rows = {
+        "core/tests/test_a.py": [compact("t1"), compact("t2", "g")],
+        "core/a.py": [compact("s1"), compact("s2", "g")],
+    }
+    server = fake_server([hit("t1", "core/tests/test_a.py"), hit("s1", "core/a.py", "f")], {}, rows)
+    widened = with_file_siblings(server.search("x"), server, max_files=1)
+    assert [h.id for h in widened] == ["t1", "s1", "s2"]
