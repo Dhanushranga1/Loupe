@@ -7,8 +7,11 @@ so it may only fit them.
 **Decision:** Evaluate exactly one configuration, once, on tasks not used before.
 - Strategy `loupe_files`: `top_k` 10, expand 6 source files (tests excluded),
   token cap 20,000. No other setting is changed.
-- Tasks: the next 28 qualifying commits older than the 12 already used
-  (`--skip 12 --limit 28`). The same miner and the same scoring as before.
+- Tasks: every qualifying commit strictly older than `24eb7ec965`, the oldest of
+  the 12 already used (`--older-than 24eb7ec965 --limit 100`); 19 tasks at the time
+  of writing. The same miner and the same scoring as before. (A first draft used a
+  skip count from HEAD; that drifts with every new commit and overlapped the used
+  set, so it was replaced before any run produced results.)
 - Rule: unchanged. Tokens at most 70% of the whole-file baseline and symbol recall
   at least 80% of the baseline's.
 - Whatever the result, it is recorded in this file as an update, and the

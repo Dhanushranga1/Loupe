@@ -1,0 +1,365 @@
+{
+  "token_cap": 20000,
+  "verdicts": {
+    "loupe": {
+      "passed": false,
+      "reason": "tokens 7% of baseline (limit 70%), recall 36% of baseline (need 80%)"
+    },
+    "loupe_files": {
+      "passed": false,
+      "reason": "tokens 31% of baseline (limit 70%), recall 79% of baseline (need 80%)"
+    }
+  },
+  "summaries": {
+    "loupe": {
+      "tasks": 12,
+      "mean_tokens": 2859.8333333333335,
+      "mean_symbol_recall": 0.24285714285714285,
+      "recall_tasks": 7,
+      "mean_file_recall": 0.7261904761904762,
+      "mean_llm_tokens": 0
+    },
+    "loupe_files": {
+      "tasks": 12,
+      "mean_tokens": 11863.25,
+      "mean_symbol_recall": 0.5285714285714286,
+      "recall_tasks": 7,
+      "mean_file_recall": 0.7261904761904762,
+      "mean_llm_tokens": 0
+    },
+    "whole_files": {
+      "tasks": 12,
+      "mean_tokens": 38448.75,
+      "mean_symbol_recall": 0.6666666666666666,
+      "recall_tasks": 7,
+      "mean_file_recall": 0.7261904761904762,
+      "mean_llm_tokens": 0
+    }
+  },
+  "tasks": [
+    {
+      "commit": "84e1fd3b1e",
+      "description": "Optimize find_untested_high_impact_symbols: ~125x faster, same output",
+      "strategy": "loupe",
+      "tokens": 2142,
+      "symbol_recall": 0.5,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "84e1fd3b1e",
+      "description": "Optimize find_untested_high_impact_symbols: ~125x faster, same output",
+      "strategy": "whole_files",
+      "tokens": 43760,
+      "symbol_recall": 0.16666666666666666,
+      "file_recall": 0.3333333333333333,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "84e1fd3b1e",
+      "description": "Optimize find_untested_high_impact_symbols: ~125x faster, same output",
+      "strategy": "loupe_files",
+      "tokens": 14827,
+      "symbol_recall": 0.5,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9b2923dabb",
+      "description": "Pin fastapi-mcp and mcp to the versions this codebase is actually built against",
+      "strategy": "loupe",
+      "tokens": 2965,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9b2923dabb",
+      "description": "Pin fastapi-mcp and mcp to the versions this codebase is actually built against",
+      "strategy": "whole_files",
+      "tokens": 47162,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9b2923dabb",
+      "description": "Pin fastapi-mcp and mcp to the versions this codebase is actually built against",
+      "strategy": "loupe_files",
+      "tokens": 2965,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9a3032b894",
+      "description": "Fix CI: set a git identity before running tests",
+      "strategy": "loupe",
+      "tokens": 1886,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9a3032b894",
+      "description": "Fix CI: set a git identity before running tests",
+      "strategy": "whole_files",
+      "tokens": 32748,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9a3032b894",
+      "description": "Fix CI: set a git identity before running tests",
+      "strategy": "loupe_files",
+      "tokens": 10974,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "ab6552641d",
+      "description": "Ship find_untested_high_impact_symbols as the 10th MCP tool",
+      "strategy": "loupe",
+      "tokens": 2600,
+      "symbol_recall": 0.0,
+      "file_recall": 0.75,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "ab6552641d",
+      "description": "Ship find_untested_high_impact_symbols as the 10th MCP tool",
+      "strategy": "whole_files",
+      "tokens": 46468,
+      "symbol_recall": 0.5,
+      "file_recall": 0.75,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "ab6552641d",
+      "description": "Ship find_untested_high_impact_symbols as the 10th MCP tool",
+      "strategy": "loupe_files",
+      "tokens": 15347,
+      "symbol_recall": 0.0,
+      "file_recall": 0.75,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "78af7408bc",
+      "description": "Add MIT LICENSE, CONTRIBUTING.md, and CI \u2014 release readiness pass",
+      "strategy": "loupe",
+      "tokens": 4136,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "78af7408bc",
+      "description": "Add MIT LICENSE, CONTRIBUTING.md, and CI \u2014 release readiness pass",
+      "strategy": "whole_files",
+      "tokens": 31401,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "78af7408bc",
+      "description": "Add MIT LICENSE, CONTRIBUTING.md, and CI \u2014 release readiness pass",
+      "strategy": "loupe_files",
+      "tokens": 19996,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9e8f39ea07",
+      "description": "Add loupe doctor: a health-check command for a repo's Loupe setup",
+      "strategy": "loupe",
+      "tokens": 3877,
+      "symbol_recall": 0.0,
+      "file_recall": 0.5,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9e8f39ea07",
+      "description": "Add loupe doctor: a health-check command for a repo's Loupe setup",
+      "strategy": "whole_files",
+      "tokens": 44611,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "9e8f39ea07",
+      "description": "Add loupe doctor: a health-check command for a repo's Loupe setup",
+      "strategy": "loupe_files",
+      "tokens": 18975,
+      "symbol_recall": 1.0,
+      "file_recall": 0.5,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d6f05b2ae0",
+      "description": "Fix reparse_count incrementing before reindex completes, deflake tests",
+      "strategy": "loupe",
+      "tokens": 2834,
+      "symbol_recall": 0.2,
+      "file_recall": 0.5,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d6f05b2ae0",
+      "description": "Fix reparse_count incrementing before reindex completes, deflake tests",
+      "strategy": "whole_files",
+      "tokens": 33081,
+      "symbol_recall": 0.0,
+      "file_recall": 0.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "d6f05b2ae0",
+      "description": "Fix reparse_count incrementing before reindex completes, deflake tests",
+      "strategy": "loupe_files",
+      "tokens": 3527,
+      "symbol_recall": 0.2,
+      "file_recall": 0.5,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "7f2eb98e10",
+      "description": "Fix cross-encoder-latency ContextVar leak across sibling tool calls",
+      "strategy": "loupe",
+      "tokens": 1769,
+      "symbol_recall": 0.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "7f2eb98e10",
+      "description": "Fix cross-encoder-latency ContextVar leak across sibling tool calls",
+      "strategy": "whole_files",
+      "tokens": 37644,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "7f2eb98e10",
+      "description": "Fix cross-encoder-latency ContextVar leak across sibling tool calls",
+      "strategy": "loupe_files",
+      "tokens": 5262,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "65d9d68971",
+      "description": "list_symbols joins the session token budget for detail=\"full\" (Fix 7)",
+      "strategy": "loupe",
+      "tokens": 4124,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "65d9d68971",
+      "description": "list_symbols joins the session token budget for detail=\"full\" (Fix 7)",
+      "strategy": "whole_files",
+      "tokens": 42632,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "65d9d68971",
+      "description": "list_symbols joins the session token budget for detail=\"full\" (Fix 7)",
+      "strategy": "loupe_files",
+      "tokens": 15035,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "accd84bd2d",
+      "description": "Add a simple GPU/CPU setup guide",
+      "strategy": "loupe",
+      "tokens": 1539,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "accd84bd2d",
+      "description": "Add a simple GPU/CPU setup guide",
+      "strategy": "whole_files",
+      "tokens": 17734,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "accd84bd2d",
+      "description": "Add a simple GPU/CPU setup guide",
+      "strategy": "loupe_files",
+      "tokens": 8538,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "97e21bf1c1",
+      "description": "Fix stale embedding_model in loupe.manifest.yaml, link setup guide from README",
+      "strategy": "loupe",
+      "tokens": 3043,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "97e21bf1c1",
+      "description": "Fix stale embedding_model in loupe.manifest.yaml, link setup guide from README",
+      "strategy": "whole_files",
+      "tokens": 41337,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "97e21bf1c1",
+      "description": "Fix stale embedding_model in loupe.manifest.yaml, link setup guide from README",
+      "strategy": "loupe_files",
+      "tokens": 12663,
+      "symbol_recall": null,
+      "file_recall": null,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "24eb7ec965",
+      "description": "Fix retrieval-tool response efficiency, found by dogfooding Loupe on itself",
+      "strategy": "loupe",
+      "tokens": 3403,
+      "symbol_recall": 0.0,
+      "file_recall": 0.3333333333333333,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "24eb7ec965",
+      "description": "Fix retrieval-tool response efficiency, found by dogfooding Loupe on itself",
+      "strategy": "whole_files",
+      "tokens": 42807,
+      "symbol_recall": 1.0,
+      "file_recall": 1.0,
+      "llm_tokens": 0
+    },
+    {
+      "commit": "24eb7ec965",
+      "description": "Fix retrieval-tool response efficiency, found by dogfooding Loupe on itself",
+      "strategy": "loupe_files",
+      "tokens": 14250,
+      "symbol_recall": 0.0,
+      "file_recall": 0.3333333333333333,
+      "llm_tokens": 0
+    }
+  ]
+}
