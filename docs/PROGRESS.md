@@ -12,10 +12,10 @@
   full test run green: core 365, mcp_server 189, cli 36, scaffold 54.
 
 ## In progress
-- Agents (decision 0009), slice 1 of 6 built: client interface, Groq client,
-  fake client, token ledger. Next slices: Loupe-backed context builder with a
-  token measurement harness (a gate: report before building further), reviewer
-  agent, sandboxed tools, planner/implementer loop, end-to-end benchmark.
+- Agents (decisions 0009, 0010). Slices 1 and 2 built. The slice 2 gate FAILED:
+  Loupe context was 7% of the baseline's tokens but had the changed symbols 24%
+  of the time vs 67%. Next: a planner that issues several specific lookups, then
+  re-run the same gate. Then reviewer agent, sandboxed tools, implementer loop.
 
 ## Next (in order)
 1. Fix the three core layering violations and the duplicated helpers
@@ -45,4 +45,6 @@ Each package has its own venv, so this repeats.
 - mcp_server and cli ran from core's venv plus the server packages, not from
   the per-package venvs in docs/SETUP.md (those venvs do not exist locally).
 - A live server indexed this repo (1294 symbols) and answered search queries.
-- The Groq client is tested against a mock transport only; no live call yet.
+- Groq client: mock-transport tests plus a live smoke test (text and tool call)
+  on gpt-oss-20b, gpt-oss-120b and qwen3.8-27b. Key lives in ~/.config/loupe/agents.env.
+- agents: 37 tests. Measurement results are in benchmarks/results/*agent-context*.
