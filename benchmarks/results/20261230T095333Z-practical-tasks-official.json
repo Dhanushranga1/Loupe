@@ -1,0 +1,495 @@
+{
+ "commit": "ce995f937a",
+ "totals": {
+  "whole_files": {
+   "tokens": 43831,
+   "found": 0
+  },
+  "grep_defs": {
+   "tokens": 29119,
+   "found": 0
+  },
+  "loupe": {
+   "tokens": 2246,
+   "found": 5
+  },
+  "loupe_files": {
+   "tokens": 9562,
+   "found": 8
+  },
+  "loupe_rewrite": {
+   "tokens": 9941,
+   "found": 9
+  }
+ },
+ "rows": [
+  {
+   "task": "Stop the diversity step from throwing away near-duplicate results so aggressively",
+   "strategy": "whole_files",
+   "tokens": 45835,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Stop the diversity step from throwing away near-duplicate results so aggressively",
+   "strategy": "grep_defs",
+   "tokens": 28962,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Stop the diversity step from throwing away near-duplicate results so aggressively",
+   "strategy": "loupe",
+   "tokens": 2394,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Stop the diversity step from throwing away near-duplicate results so aggressively",
+   "strategy": "loupe_files",
+   "tokens": 6725,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Stop the diversity step from throwing away near-duplicate results so aggressively",
+   "strategy": "loupe_rewrite",
+   "tokens": 5449,
+   "found": 1,
+   "queries": [
+    "diversity step aggressive filtering",
+    "near-duplicate pruning",
+    "deduplication threshold adjustment"
+   ]
+  },
+  {
+   "task": "Re-order the final results with a different scoring model after the first ranking",
+   "strategy": "whole_files",
+   "tokens": 48172,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Re-order the final results with a different scoring model after the first ranking",
+   "strategy": "grep_defs",
+   "tokens": 32686,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Re-order the final results with a different scoring model after the first ranking",
+   "strategy": "loupe",
+   "tokens": 2999,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Re-order the final results with a different scoring model after the first ranking",
+   "strategy": "loupe_files",
+   "tokens": 9126,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Re-order the final results with a different scoring model after the first ranking",
+   "strategy": "loupe_rewrite",
+   "tokens": 7946,
+   "found": 1,
+   "queries": [
+    "reorder final results",
+    "scoring model evaluation",
+    "first ranking adjustment"
+   ]
+  },
+  {
+   "task": "Make the estimate of how many tokens a piece of text costs more cautious",
+   "strategy": "whole_files",
+   "tokens": 47825,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Make the estimate of how many tokens a piece of text costs more cautious",
+   "strategy": "grep_defs",
+   "tokens": 28962,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Make the estimate of how many tokens a piece of text costs more cautious",
+   "strategy": "loupe",
+   "tokens": 1010,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Make the estimate of how many tokens a piece of text costs more cautious",
+   "strategy": "loupe_files",
+   "tokens": 3095,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Make the estimate of how many tokens a piece of text costs more cautious",
+   "strategy": "loupe_rewrite",
+   "tokens": 3534,
+   "found": 1,
+   "queries": [
+    "token cost estimation",
+    "cautious estimate",
+    "text token calculation"
+   ]
+  },
+  {
+   "task": "Choose which symbols fit in the budget when the quick greedy choice is poor",
+   "strategy": "whole_files",
+   "tokens": 48937,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Choose which symbols fit in the budget when the quick greedy choice is poor",
+   "strategy": "grep_defs",
+   "tokens": 29003,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Choose which symbols fit in the budget when the quick greedy choice is poor",
+   "strategy": "loupe",
+   "tokens": 2971,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Choose which symbols fit in the budget when the quick greedy choice is poor",
+   "strategy": "loupe_files",
+   "tokens": 16296,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Choose which symbols fit in the budget when the quick greedy choice is poor",
+   "strategy": "loupe_rewrite",
+   "tokens": 19611,
+   "found": 1,
+   "queries": [
+    "greedy selection",
+    "budget allocation",
+    "symbol filtering"
+   ]
+  },
+  {
+   "task": "Handle a question that names a function differently from a vague question",
+   "strategy": "whole_files",
+   "tokens": 31551,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Handle a question that names a function differently from a vague question",
+   "strategy": "grep_defs",
+   "tokens": 7125,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Handle a question that names a function differently from a vague question",
+   "strategy": "loupe",
+   "tokens": 1726,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Handle a question that names a function differently from a vague question",
+   "strategy": "loupe_files",
+   "tokens": 5245,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Handle a question that names a function differently from a vague question",
+   "strategy": "loupe_rewrite",
+   "tokens": 11778,
+   "found": 0,
+   "queries": [
+    "function naming mismatch",
+    "undefined function call",
+    "handle renamed function"
+   ]
+  },
+  {
+   "task": "Treat recently changed code as more important in the ranking",
+   "strategy": "whole_files",
+   "tokens": 50084,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Treat recently changed code as more important in the ranking",
+   "strategy": "grep_defs",
+   "tokens": 32686,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Treat recently changed code as more important in the ranking",
+   "strategy": "loupe",
+   "tokens": 2767,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Treat recently changed code as more important in the ranking",
+   "strategy": "loupe_files",
+   "tokens": 17669,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Treat recently changed code as more important in the ranking",
+   "strategy": "loupe_rewrite",
+   "tokens": 7623,
+   "found": 0,
+   "queries": [
+    "latest commit changes",
+    "recently modified functions",
+    "hot spot code review"
+   ]
+  },
+  {
+   "task": "Report unused functions in the repo",
+   "strategy": "whole_files",
+   "tokens": 42096,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Report unused functions in the repo",
+   "strategy": "grep_defs",
+   "tokens": 33832,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Report unused functions in the repo",
+   "strategy": "loupe",
+   "tokens": 1913,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Report unused functions in the repo",
+   "strategy": "loupe_files",
+   "tokens": 9622,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Report unused functions in the repo",
+   "strategy": "loupe_rewrite",
+   "tokens": 20058,
+   "found": 0,
+   "queries": [
+    "unused function",
+    "dead code",
+    "unreferenced function"
+   ]
+  },
+  {
+   "task": "Skip files the user asked not to be indexed",
+   "strategy": "whole_files",
+   "tokens": 46581,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Skip files the user asked not to be indexed",
+   "strategy": "grep_defs",
+   "tokens": 29806,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Skip files the user asked not to be indexed",
+   "strategy": "loupe",
+   "tokens": 2821,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Skip files the user asked not to be indexed",
+   "strategy": "loupe_files",
+   "tokens": 7276,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Skip files the user asked not to be indexed",
+   "strategy": "loupe_rewrite",
+   "tokens": 7178,
+   "found": 1,
+   "queries": [
+    "ignore file list",
+    "excluded files pattern",
+    "skip indexing flag"
+   ]
+  },
+  {
+   "task": "Record how long each tool call took",
+   "strategy": "whole_files",
+   "tokens": 31897,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Record how long each tool call took",
+   "strategy": "grep_defs",
+   "tokens": 29466,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Record how long each tool call took",
+   "strategy": "loupe",
+   "tokens": 2594,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Record how long each tool call took",
+   "strategy": "loupe_files",
+   "tokens": 5715,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Record how long each tool call took",
+   "strategy": "loupe_rewrite",
+   "tokens": 7289,
+   "found": 1,
+   "queries": [
+    "tool call duration",
+    "record execution time",
+    "measure tool latency"
+   ]
+  },
+  {
+   "task": "Decide whether to use the GPU for the embedding model",
+   "strategy": "whole_files",
+   "tokens": 48172,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Decide whether to use the GPU for the embedding model",
+   "strategy": "grep_defs",
+   "tokens": 28579,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Decide whether to use the GPU for the embedding model",
+   "strategy": "loupe",
+   "tokens": 1369,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Decide whether to use the GPU for the embedding model",
+   "strategy": "loupe_files",
+   "tokens": 4339,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Decide whether to use the GPU for the embedding model",
+   "strategy": "loupe_rewrite",
+   "tokens": 10291,
+   "found": 1,
+   "queries": [
+    "gpu usage",
+    "embedding model device",
+    "cpu vs gpu selection"
+   ]
+  },
+  {
+   "task": "Find copy-pasted code",
+   "strategy": "whole_files",
+   "tokens": 37672,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Find copy-pasted code",
+   "strategy": "grep_defs",
+   "tokens": 39311,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Find copy-pasted code",
+   "strategy": "loupe",
+   "tokens": 2693,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Find copy-pasted code",
+   "strategy": "loupe_files",
+   "tokens": 19271,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Find copy-pasted code",
+   "strategy": "loupe_rewrite",
+   "tokens": 10391,
+   "found": 1,
+   "queries": [
+    "duplicate code",
+    "copy paste",
+    "code duplication"
+   ]
+  },
+  {
+   "task": "Read the repository settings, falling back to the user-wide ones",
+   "strategy": "whole_files",
+   "tokens": 47150,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Read the repository settings, falling back to the user-wide ones",
+   "strategy": "grep_defs",
+   "tokens": 29021,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Read the repository settings, falling back to the user-wide ones",
+   "strategy": "loupe",
+   "tokens": 1695,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Read the repository settings, falling back to the user-wide ones",
+   "strategy": "loupe_files",
+   "tokens": 10375,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Read the repository settings, falling back to the user-wide ones",
+   "strategy": "loupe_rewrite",
+   "tokens": 8144,
+   "found": 1,
+   "queries": [
+    "repository settings fallback",
+    "user-wide settings loader",
+    "config precedence logic"
+   ]
+  }
+ ]
+}

@@ -21,7 +21,9 @@
   reached 53% symbol recall at 31% of tokens, 79% of baseline recall (need 80%),
   exploratory only. Held-out run (decision 0012, pre-registered): `loupe_files` PASSED
   (64% of baseline tokens, 101% of baseline recall; 27% vs 26% symbol recall; 10 scorable
-  tasks, narrow margin). Next: decide on a second metric (owner) and whether `loupe_files`
+  tasks, narrow margin). Decision 0013 (query rewriting, 12 hand-written tasks): FAILED its pre-registered rule
+  (9 vs 8 targets for `loupe_files`, needed +3); Loupe finds 5-9 of 13 at 2-10k tokens, word-count baselines 0.
+  Next: find where well-ranked symbols are dropped before the context; decide on a second metric (owner) and whether `loupe_files`
   becomes a default (new decision, fresh tasks) before the reviewer agent and sandboxed tools.
 - HyDE is inert: nothing sets `app.state.hyde_llm_client` (see mcp_tools.py).
 
