@@ -96,5 +96,14 @@ Exploratory, after seeing the results (not part of the verdict):
 - Other misses: "recently modified functions" and "function naming mismatch" do not
   surface the target at all, so wording still matters there.
 
-Next (needs a new decision and new tasks): diagnose where a correctly ranked symbol is
-dropped before it reaches the context, since that is cheaper to fix than retrieval.
+Diagnosis (exploratory, same day): for `find_dead_code` the three queries each return
+10 hits. "dead code" ranks it 2nd, but the other two queries return noise that overlaps
+across lists (`rerank`, `align_clusters`, `_resolve_scope` appear in two or three lists).
+Reciprocal rank fusion rewards appearing in several lists over ranking high in one, so
+the merged top 10 contains none of "dead code"'s top hits except `dead_code_repo`, and
+`find_dead_code` is cut. Expansion and the token cap are not at fault: the symbol was
+never in the merged list. The merge rule is the flaw, not the queries.
+
+Next (needs a new decision and new, unseen tasks): replace RRF with an interleave that
+guarantees each query its best few hits (for example the top 4 of each, then fill by
+fusion score). This is a hypothesis from one example, not a result.
