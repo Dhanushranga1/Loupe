@@ -1,0 +1,60 @@
+# 0013: Query rewriting, tested on hand-written tasks (proposal, written before any code)
+
+**Status:** proposed; implementation waits for approval.
+
+**Context:** A practical check (progress checklist, 2026-12-30) showed Loupe finds the
+right code when a task uses the code's own words, and finds nothing when the task is in
+plain words, even though a short keyword query ("eviction cache decay") ranks the right
+file in the top 3. The lookup agent did not recover from this in six steps. Commit
+messages, the current benchmark's tasks, are not how people ask for work.
+**Decision (proposed):**
+
+1. **Change.** A rewrite step before the first search: one model call turns the task
+   into at most 3 short keyword queries (identifiers and domain terms, no sentences).
+   Each query is searched (top 10); results are merged by reciprocal rank fusion
+   (k=60) and fed to the existing `build_from_hits` with file expansion of 6 source
+   files, cap 20,000. Prompt, merge rule and numbers are fixed here. Model tokens count
+   against the strategy. New strategy name: `loupe_rewrite`. Nothing else changes.
+2. **Development set (already seen, used only to write the rewrite prompt):** the four
+   tasks in the progress checklist. They are not scored again.
+3. **Evaluation set (written now, unseen by any strategy).** Target = the function whose
+   full source must appear in the context. A target is found only if `def <name>`
+   (or `class <name>`) appears in the context text; an outline line does not count.
+   | # | Task | Target |
+   |---|---|---|
+   | 1 | Stop the diversity step from throwing away near-duplicate results so aggressively | `mmr_select` |
+   | 2 | Re-order the final results with a different scoring model after the first ranking | `rerank` |
+   | 3 | Make the estimate of how many tokens a piece of text costs more cautious | `estimate_tokens` |
+   | 4 | Choose which symbols fit in the budget when the quick greedy choice is poor | `knapsack_greedy` |
+   | 5 | Handle a question that names a function differently from a vague question | `detect_symbol_reference`, `classify_intent` |
+   | 6 | Treat recently changed code as more important in the ranking | `compute_churn_scores` |
+   | 7 | Report unused functions in the repo | `find_dead_code` |
+   | 8 | Skip files the user asked not to be indexed | `load_loupeignore_patterns` |
+   | 9 | Record how long each tool call took | `log_tool_call` |
+   | 10 | Decide whether to use the GPU for the embedding model | `detect_gpu` |
+   | 11 | Find copy-pasted code | `find_duplicates` |
+   | 12 | Read the repository settings, falling back to the user-wide ones | `load_config` |
+   13 targets. Run on the repository at the commit that contains this file.
+4. **Strategies compared:** `whole_files` (existing word-count baseline), `grep_defs`
+   (a smarter baseline: top 5 files ranked by task words found in file paths and in
+   `def`/`class` lines, read whole), `loupe` (single shot, cap 3000), `loupe_files`
+   (existing), `loupe_rewrite` (new).
+5. **Rule, fixed before the run.** `loupe_rewrite` passes if all hold:
+   - tokens (including model tokens) at most 70% of each of the two baselines;
+   - targets found at least 80% of each baseline's count;
+   - at least 3 more targets found than `loupe_files` (otherwise the rewrite step
+     is not earning its model call).
+   The rule in `measure/metrics.py` is untouched; this is an additional rule for this
+   task set. Run once. The result is recorded here whatever it is; the prompt is not
+   adjusted afterwards, and a different design needs a new decision and new tasks.
+6. **Not done:** no change to server retrieval, ranking or the lookup agent.
+
+**Why:** It targets the one failure observed, in the cheapest place. Writing the tasks
+and the rule first, with a stricter baseline, keeps the result honest.
+**Caveats:** 12 tasks, one repository, targets chosen by one person; wording written by
+the same person who knows the code, so the tasks are friendlier than real use. A pass
+is evidence, not proof.
+
+**Files (if approved):** `agents/loupe_agents/context/rewrite.py` (prompt, parse, merge),
+`context/grep_baseline.py`, a task-set file `agents/loupe_agents/measure/practical_tasks.py`,
+a runner option `--practical`, tests with `FakeClient`.
