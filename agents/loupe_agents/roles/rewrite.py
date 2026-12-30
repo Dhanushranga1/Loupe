@@ -1,0 +1,49 @@
+"""Turn a task written in plain words into a few short keyword queries (decision 0013)."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+
+from loupe_agents.context.server import SymbolHit
+from loupe_agents.llm.client import ChatClient
+from loupe_agents.llm.messages import Message
+
+MAX_QUERIES = 3
+MAX_REPLY_TOKENS = 600  # room for a reasoning model to think before the three short lines
+RRF_K = 60
+
+REWRITE_PROMPT = (
+    "You turn a developer's task into search queries for an index of a code base. "
+    "Reply with 1 to 3 queries, one per line, and nothing else. "
+    "Each query is 2 to 5 words that would appear in the names or docstrings of the functions "
+    "that need to change, for example 'eviction cache decay' or 'token budget exceeded'. "
+    "Use the vocabulary of code, not of the task. Do not write sentences."
+)
+
+
+def parse_queries(reply: str) -> list[str]:
+    queries: list[str] = []
+    for line in reply.splitlines():
+        cleaned = re.sub(r"^\s*(?:[-*]|\d+[.)])\s*", "", line).strip().strip("\"'`")
+        if cleaned and cleaned.lower() not in {query.lower() for query in queries}:
+            queries.append(cleaned)
+    return queries[:MAX_QUERIES]
+
+
+def rewrite_queries(task: str, client: ChatClient) -> list[str]:
+    """The model's queries, or the task itself when the model gave none."""
+    reply = client.chat([Message("system", REWRITE_PROMPT), Message("user", task)], max_tokens=MAX_REPLY_TOKENS)
+    return parse_queries(reply.message.content) or [task]
+
+
+def merge_hits(ranked_lists: Sequence[Sequence[SymbolHit]], limit: int) -> list[SymbolHit]:
+    """Reciprocal rank fusion across the queries' result lists."""
+    scores: dict[str, float] = {}
+    by_id: dict[str, SymbolHit] = {}
+    for hits in ranked_lists:
+        for rank, hit in enumerate(hits, start=1):
+            scores[hit.id] = scores.get(hit.id, 0.0) + 1.0 / (RRF_K + rank)
+            by_id.setdefault(hit.id, hit)
+    order = sorted(scores, key=lambda symbol_id: (-scores[symbol_id], symbol_id))
+    return [by_id[symbol_id] for symbol_id in order[:limit]]

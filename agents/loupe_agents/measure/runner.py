@@ -63,10 +63,10 @@ def free_port() -> int:
         return int(probe.getsockname()[1])
 
 
-def export_parent(repo: Path, commit: str, destination: Path, config_source: Path) -> None:
-    """The tree as it was just before `commit`, i.e. what an agent starting that task would see."""
+def export_commit(repo: Path, ref: str, destination: Path, config_source: Path) -> None:
+    """The tree at `ref`, plus the manifest and ignore file the server needs."""
     archive = subprocess.run(
-        ["git", "-C", str(repo), "archive", "--format=tar", f"{commit}^"], capture_output=True, check=True
+        ["git", "-C", str(repo), "archive", "--format=tar", ref], capture_output=True, check=True
     ).stdout
     destination.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
@@ -74,6 +74,11 @@ def export_parent(repo: Path, commit: str, destination: Path, config_source: Pat
     for name in CONFIG_FILES:
         if (config_source / name).is_file():
             shutil.copy(config_source / name, destination / name)
+
+
+def export_parent(repo: Path, commit: str, destination: Path, config_source: Path) -> None:
+    """The tree as it was just before `commit`, i.e. what an agent starting that task would see."""
+    export_commit(repo, f"{commit}^", destination, config_source)
 
 
 @contextmanager
