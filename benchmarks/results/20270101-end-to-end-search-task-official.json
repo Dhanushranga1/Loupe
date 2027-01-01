@@ -1,0 +1,74 @@
+{
+ "decision": "0016",
+ "commit": "86b62bb",
+ "rows": [
+  {
+   "run": "W1",
+   "hidden_pass": true,
+   "existing_pass": true,
+   "cost_usd": 0.3104791,
+   "turns": 9,
+   "input": 17,
+   "cache_creation": 27658,
+   "cache_read": 316327,
+   "output": 3257,
+   "seconds": 62,
+   "tool_calls": {
+    "Grep": 1,
+    "Read": 1,
+    "Edit": 4,
+    "Bash": 1
+   },
+   "loupe_calls": 0,
+   "is_error": false,
+   "stop": "success"
+  },
+  {
+   "run": "L1",
+   "hidden_pass": true,
+   "existing_pass": true,
+   "cost_usd": 0.4411392000000001,
+   "turns": 13,
+   "input": 25,
+   "cache_creation": 35977,
+   "cache_read": 544014,
+   "output": 4083,
+   "seconds": 73,
+   "tool_calls": {
+    "ToolSearch": 1,
+    "mcp__loupe__search_symbols": 1,
+    "Read": 2,
+    "Edit": 5,
+    "Bash": 1,
+    "Grep": 1
+   },
+   "loupe_calls": 1,
+   "is_error": false,
+   "stop": "success"
+  },
+  {
+   "run": "L2",
+   "hidden_pass": true,
+   "existing_pass": false,
+   "cost_usd": 0.6219825000000001,
+   "turns": 18,
+   "input": 35,
+   "cache_creation": 44976,
+   "cache_read": 831945,
+   "output": 6779,
+   "seconds": 121,
+   "tool_calls": {
+    "ToolSearch": 1,
+    "mcp__loupe__search_symbols": 1,
+    "mcp__loupe__get_symbol": 1,
+    "Grep": 2,
+    "Read": 1,
+    "Edit": 5,
+    "Bash": 5
+   },
+   "loupe_calls": 2,
+   "is_error": false,
+   "stop": "success"
+  }
+ ]
+}
