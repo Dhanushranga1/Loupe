@@ -1,5 +1,6 @@
 """Shared pytest fixtures for the Phase 1 mock-project graph."""
 
+import os
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,14 @@ PHASE1_FILES = ["utils.py", "models.py", "services.py", "handlers.py", "circular
 
 @pytest.fixture(scope="module")
 def phase1_parsed():
-    return [parse_file(str(PHASE1_FIXTURES / f)) for f in PHASE1_FILES]
+    # Parsed with paths relative to the fixtures folder: symbol ids hash the path, and ties in
+    # ranking break by id, so an absolute path would make results depend on where the repo is checked out.
+    previous = os.getcwd()
+    os.chdir(PHASE1_FIXTURES)
+    try:
+        return [parse_file(f) for f in PHASE1_FILES]
+    finally:
+        os.chdir(previous)
 
 
 @pytest.fixture(scope="module")
