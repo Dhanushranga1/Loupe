@@ -56,3 +56,50 @@ expansion and a 20,000-token cap the extra hits are cheap.
 **Caveats.** 12 tasks, one repository, wording by the person who knows the code. The merge
 fix cannot help when no query finds the target at all (several misses in 0013 were that),
 so a small gain is the expected outcome; a large one would be a surprise.
+
+## Update: result (2027-01-01)
+
+Run once on the tree at `7a56014`, as written. Output:
+`benchmarks/results/*-practical-tasks-0018-official.{md,json}`.
+
+| Strategy | Mean tokens | Targets found (of 12) |
+|---|---|---|
+| whole_files | 42,685 | 0 |
+| grep_defs | 33,524 | 0 |
+| loupe (single shot) | 2,474 | 6 |
+| loupe_files | 12,572 | 7 |
+| loupe_rewrite (RRF merge) | 10,052 | 10 |
+| loupe_interleave | 9,328 | 10 |
+
+**Verdict by the rule: FAIL.** `loupe_interleave` found 10, the same as `loupe_rewrite`; the
+rule required 2 more. The design was not changed afterwards.
+
+**What happened.** On every one of the 12 tasks the two merges found the same targets.
+The failure RRF showed in decision 0013 (a well-ranked hit pushed out by noise shared
+between queries) did not occur on these tasks, so the fix had nothing to fix. It is sound
+as designed (unit tests reproduce the 0013 case), and it used 7% fewer tokens, but this
+run gives no evidence that it finds more.
+
+**What the run does show, about rewriting itself.** Rewriting the task into code-word
+queries found 3 more targets than plain file expansion (10 against 7) and 4 more than a
+single search (6), for about 1,000 fewer tokens than file expansion. In decision 0013 the
+gain over file expansion was 1 (9 against 8). Across both sets (25 targets) rewriting
+found 19, file expansion 15, single search 11, both baselines 0.
+
+**Where it still fails.** Two tasks were missed by every strategy. In both the model's
+queries drifted away from the code's vocabulary: "Record what each API endpoint accepts and
+returns" became "endpoint input schema", "request parameters documentation" (the function
+is `extract_route_contracts`); "facts about how this codebase is written" became "type hints
+usage", "unit test coverage" (the function is `compute_convention_facts`). The model never
+saw the code's vocabulary; it guessed it.
+
+**Next (needs its own decision and new tasks):** give the rewrite step a compact map of the
+repository (module and file names plus the most central symbol names, a few hundred to
+about two thousand tokens) so its queries use words that exist in the index. That targets
+the observed failure, is the standard context-engineering move (ground the model in real
+names before it searches), and costs a small fixed number of tokens per task.
+
+**Scope note.** These strategies live in the agents package. Claude Code does its own query
+writing and calls the server's `search_symbols`; nothing here changes what Claude Code
+receives. A repo map would also help Claude Code if exposed as an MCP resource, which is a
+separate, approval-gated change.
