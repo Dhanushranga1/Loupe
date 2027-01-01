@@ -69,3 +69,45 @@ not counted against the run.
 - **Also reported, not part of the rule:** turns, whether a `ToolSearch` turn occurred,
   and Loupe calls.
 - Run once; no changes afterwards to improve the result.
+
+### Result of the rerun (2027-01-01)
+
+Raw rows: `benchmarks/results/20270101-end-to-end-search-task-with-hint-official.json`.
+
+| Run | Hidden test | Cost (USD) | Turns | Loupe calls | ToolSearch turn |
+|---|---|---|---|---|---|
+| W2 without Loupe | pass | 0.609 | 20 | 0 | n/a |
+| L3 with Loupe + hint | pass | 0.531 | 13 | 2 | none |
+| L4 with Loupe + hint | pass | 0.568 | 15 | 3 | none |
+
+All existing tests passed in all three runs.
+
+**Verdict by the rule: FAIL.** Without-Loupe cost is the mean of `W1` ($0.310) and `W2`
+($0.609), $0.460. The Loupe runs' mean, $0.550, is 120% of that, not at most 70%.
+
+All six runs of this task so far:
+
+| | Cost range | Turns |
+|---|---|---|
+| Without Loupe (W1, W2) | $0.31 to $0.61 | 9 and 20 |
+| With Loupe, no hint (L1, L2) | $0.44 to $0.62 | 13 and 18 |
+| With Loupe + hint (L3, L4) | $0.53 to $0.57 | 13 and 15 |
+
+What this shows:
+- **The hint did what it was meant to:** no `ToolSearch` turn in either run; the agent
+  called `search_symbols` directly.
+- **It did not make Loupe cheaper than not using it.** With or without the hint, Loupe
+  runs took 13 to 18 turns and cost $0.44 to $0.62.
+- **The baseline is very noisy.** The same prompt without Loupe cost $0.31 in 9 turns once
+  and $0.61 in 20 turns once, a factor of two. So the earlier "171%" (0016) overstated the
+  gap: against the mean of both baseline runs, Loupe is about 120%, and with two runs per
+  arm the difference is not distinguishable from noise.
+- **Loupe runs were more consistent** (13 to 18 turns) and never had the cheap 9-turn
+  path; plain Grep and Read sometimes got lucky and sometimes wandered.
+- **Each Loupe run still read the file** (Read 1 to 2) before editing, as Claude Code
+  requires, and often grepped for callers as well.
+
+Conclusion: on a small single-file edit Loupe is not cheaper and may be slightly dearer,
+but the evidence (six runs, one task) cannot separate a small difference from noise.
+Making a difference needs a task where exploration dominates the cost; that is the
+exploration test (checklist P3).

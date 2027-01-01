@@ -1,0 +1,73 @@
+{
+ "decision": "0017-rerun",
+ "commit": "86b62bb",
+ "rows": [
+  {
+   "run": "W2",
+   "hidden_pass": true,
+   "existing_pass": true,
+   "cost_usd": 0.6087350999999999,
+   "turns": 20,
+   "input": 39,
+   "cache_creation": 39436,
+   "cache_read": 877667,
+   "output": 7198,
+   "seconds": 114,
+   "tool_calls": {
+    "Grep": 4,
+    "Read": 4,
+    "Edit": 6,
+    "Bash": 4
+   },
+   "loupe_calls": 0,
+   "is_error": false,
+   "stop": "success"
+  },
+  {
+   "run": "L3",
+   "hidden_pass": true,
+   "existing_pass": true,
+   "cost_usd": 0.5311408,
+   "turns": 13,
+   "input": 25,
+   "cache_creation": 51271,
+   "cache_read": 532456,
+   "output": 4197,
+   "seconds": 86,
+   "tool_calls": {
+    "mcp__loupe__search_symbols": 1,
+    "mcp__loupe__get_symbol": 1,
+    "Edit": 4,
+    "Read": 2,
+    "Grep": 1,
+    "Bash": 2
+   },
+   "loupe_calls": 2,
+   "is_error": false,
+   "stop": "success"
+  },
+  {
+   "run": "L4",
+   "hidden_pass": true,
+   "existing_pass": true,
+   "cost_usd": 0.5682078,
+   "turns": 15,
+   "input": 29,
+   "cache_creation": 43563,
+   "cache_read": 691416,
+   "output": 6571,
+   "seconds": 100,
+   "tool_calls": {
+    "mcp__loupe__search_symbols": 1,
+    "mcp__loupe__get_symbol": 2,
+    "Grep": 3,
+    "Read": 2,
+    "Edit": 4,
+    "Bash": 1
+   },
+   "loupe_calls": 3,
+   "is_error": false,
+   "stop": "success"
+  }
+ ]
+}
