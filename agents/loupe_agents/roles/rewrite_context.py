@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from loupe_agents.context.builder import build_from_hits
 from loupe_agents.context.expand import with_file_siblings
-from loupe_agents.context.server import LoupeServer
+from loupe_agents.context.server import LoupeServer, SymbolHit
 from loupe_agents.context.types import ContextBundle, TokenCounter
 from loupe_agents.ledger.token_ledger import TokenLedger
 from loupe_agents.llm.client import ChatClient
@@ -25,6 +26,16 @@ class RewriteContext:
     queries: tuple[str, ...]
 
 
+Merge = Callable[[Sequence[Sequence[SymbolHit]], int], list[SymbolHit]]
+
+
+def context_from_queries(
+    queries: Sequence[str], server: LoupeServer, token_cap: int, count_tokens: TokenCounter, merge: Merge
+) -> ContextBundle:
+    merged = merge([server.search(query, TOP_K_PER_QUERY) for query in queries], TOP_K_PER_QUERY)
+    return build_from_hits(with_file_siblings(merged, server, EXPAND_FILES), server, token_cap, count_tokens)
+
+
 def build_context_with_rewrite(
     task: str,
     server: LoupeServer,
@@ -32,8 +43,8 @@ def build_context_with_rewrite(
     ledger: TokenLedger,
     token_cap: int,
     count_tokens: TokenCounter,
+    merge: Merge = merge_hits,
 ) -> RewriteContext:
     queries = rewrite_queries(task, MeteredClient(client, ledger, "rewrite"))
-    merged = merge_hits([server.search(query, TOP_K_PER_QUERY) for query in queries], TOP_K_PER_QUERY)
-    bundle = build_from_hits(with_file_siblings(merged, server, EXPAND_FILES), server, token_cap, count_tokens)
+    bundle = context_from_queries(queries, server, token_cap, count_tokens, merge)
     return RewriteContext(bundle, ledger.used, tuple(queries))

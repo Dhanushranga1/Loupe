@@ -42,3 +42,28 @@ def judge_rewrite(
             f"found {rewrite.found} is under {MIN_GAIN_OVER_FILES} more than loupe_files ({loupe_files.found})"
         )
     return PracticalVerdict(not reasons, tuple(reasons))
+
+
+MIN_GAIN_OVER_RRF = 2
+
+
+def judge_interleave(
+    interleave: PracticalTotals,
+    baselines: dict[str, PracticalTotals],
+    loupe_files: PracticalTotals,
+    rrf_rewrite: PracticalTotals,
+) -> PracticalVerdict:
+    """The rule of decision 0018."""
+    reasons = []
+    if interleave.found - rrf_rewrite.found < MIN_GAIN_OVER_RRF:
+        reasons.append(
+            f"found {interleave.found} is under {MIN_GAIN_OVER_RRF} more than loupe_rewrite ({rrf_rewrite.found})"
+        )
+    if interleave.found < loupe_files.found:
+        reasons.append(f"found {interleave.found} is below loupe_files ({loupe_files.found})")
+    for name, base in baselines.items():
+        if interleave.tokens > MAX_TOKEN_RATIO * base.tokens:
+            reasons.append(f"tokens {interleave.tokens} above {MAX_TOKEN_RATIO:.0%} of {name} ({base.tokens})")
+        if interleave.found < MIN_FOUND_RATIO * base.found:
+            reasons.append(f"found {interleave.found} below {MIN_FOUND_RATIO:.0%} of {name} ({base.found})")
+    return PracticalVerdict(not reasons, tuple(reasons))
