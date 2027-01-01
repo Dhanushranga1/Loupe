@@ -35,6 +35,7 @@ from .telemetry import TelemetryWriter
 LENS_DEV_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
 TTL_SWEEP_INTERVAL_SECONDS = 60  # once per minute (§5)
+ALWAYS_LOAD_TOOLS = frozenset({"search_symbols", "get_symbol"})
 
 
 def create_app(repo_root: Path | None = None) -> FastAPI:
@@ -145,9 +146,21 @@ def create_app(repo_root: Path | None = None) -> FastAPI:
         lambda: app.state.index.repo_root,
     )
 
-    mcp.mount_http()
+    _mount_with_load_hints(mcp)
 
     return app
+
+
+def _mount_with_load_hints(mcp: FastApiMCP) -> None:
+    """Ask Claude Code to load the two lookup tools up front (decision 0017).
+
+    By default it defers MCP tools, so the first use costs an extra model turn to load
+    them; measured runs paid that turn, and the tools' definitions are under 700 tokens.
+    """
+    for tool in mcp.tools:
+        if tool.name in ALWAYS_LOAD_TOOLS:
+            tool.meta = {"anthropic/alwaysLoad": True}
+    mcp.mount_http()
 
 
 async def _ttl_sweep_loop(app: FastAPI) -> None:

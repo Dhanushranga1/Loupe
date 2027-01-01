@@ -22,9 +22,8 @@ LABELED_QUERIES_PATH = Path(__file__).parent / "fixtures" / "phase2" / "labeled_
 
 
 @pytest.fixture(scope="module")
-def phase1_symbols():
-    parsed = [parse_file(str(PHASE1_FIXTURES / f)) for f in PHASE1_FILES]
-    return [s for pf in parsed for s in pf.symbols], parsed
+def phase1_symbols(phase1_parsed):
+    return [s for pf in phase1_parsed for s in pf.symbols], phase1_parsed
 
 
 @pytest.fixture(scope="module")
