@@ -36,3 +36,34 @@ run-to-run noise (often large for agents) cannot be separated from the effect. C
 includes Loupe's tool descriptions in the prompt, which is a real cost of using it. The
 task is small and touches one function, which favors plain grep. A pass would not prove
 Loupe helps on large tasks; a fail would not prove it does not.
+
+## Update: result (2027-01-01)
+
+Run once each as written. Raw rows: `benchmarks/results/20270101-end-to-end-with-and-without-loupe-official.json`.
+
+| Run | Hidden test | Existing tests | Cost (USD) | Turns | Loupe calls | Other tool calls |
+|---|---|---|---|---|---|---|
+| W1 without Loupe | pass | pass | 0.288 | 6 | 0 | Grep 1, Read 1, Edit 1, Bash 1 |
+| L1 with Loupe | pass | pass | 0.208 | 6 | 0 | Grep 1, Read 1, Edit 1, Bash 1 |
+| L2 with Loupe | pass | pass | 0.197 | 6 | 0 | Grep 1, Read 1, Edit 1, Bash 1 |
+
+**Verdict by the rule: FAIL, by a hair.** Both Loupe runs passed, but their mean cost,
+$0.203, is 70.3% of W1's $0.288; the limit was 70%. It does not matter, for the reason below.
+
+**What it means:**
+- **Loupe was connected and unused.** The event stream shows the server connected and
+  its 10 tools listed in all three runs. In both Loupe runs the prompt told the agent
+  to use them. The agent made zero Loupe calls and took the identical path as without
+  Loupe: one Grep, one Read, one Edit, one test run. The cost difference is therefore
+  run-to-run noise (W1 paid for about 36k cache-creation tokens, L1 and L2 about 21k
+  and 20k, with the same behavior). Noise of about 30% between identical runs is itself a
+  result: a three-run comparison cannot show a saving smaller than that.
+- **The task was too small to need Loupe.** Grep found the function at once. For a
+  one-function change, Grep plus Read is already close to the minimum, so there was
+  nothing for Loupe to save and nothing to persuade the agent to use it for.
+- **No claim about Loupe follows in either direction.** This matches the July findings:
+  an agent with cheap native tools does not reach for Loupe on small, well-located tasks.
+
+**Next, if pursued (new decision, new budget):** a task where finding the code is the
+hard part (a change spanning several modules, asked in plain words), where Grep cannot
+land in one step. That is the case Loupe is built for, and the only one worth testing.
