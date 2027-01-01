@@ -44,26 +44,26 @@ def judge_rewrite(
     return PracticalVerdict(not reasons, tuple(reasons))
 
 
-MIN_GAIN_OVER_RRF = 2
+MIN_GAIN_OVER_REWRITE = 2
 
 
-def judge_interleave(
-    interleave: PracticalTotals,
+def judge_gain(
+    candidate: PracticalTotals,
     baselines: dict[str, PracticalTotals],
     loupe_files: PracticalTotals,
-    rrf_rewrite: PracticalTotals,
+    rewrite: PracticalTotals,
 ) -> PracticalVerdict:
-    """The rule of decision 0018."""
+    """The rule of decisions 0018 and 0019: the candidate must find 2 more targets than the plain rewrite strategy."""
     reasons = []
-    if interleave.found - rrf_rewrite.found < MIN_GAIN_OVER_RRF:
+    if candidate.found - rewrite.found < MIN_GAIN_OVER_REWRITE:
         reasons.append(
-            f"found {interleave.found} is under {MIN_GAIN_OVER_RRF} more than loupe_rewrite ({rrf_rewrite.found})"
+            f"found {candidate.found} is under {MIN_GAIN_OVER_REWRITE} more than loupe_rewrite ({rewrite.found})"
         )
-    if interleave.found < loupe_files.found:
-        reasons.append(f"found {interleave.found} is below loupe_files ({loupe_files.found})")
+    if candidate.found < loupe_files.found:
+        reasons.append(f"found {candidate.found} is below loupe_files ({loupe_files.found})")
     for name, base in baselines.items():
-        if interleave.tokens > MAX_TOKEN_RATIO * base.tokens:
-            reasons.append(f"tokens {interleave.tokens} above {MAX_TOKEN_RATIO:.0%} of {name} ({base.tokens})")
-        if interleave.found < MIN_FOUND_RATIO * base.found:
-            reasons.append(f"found {interleave.found} below {MIN_FOUND_RATIO:.0%} of {name} ({base.found})")
+        if candidate.tokens > MAX_TOKEN_RATIO * base.tokens:
+            reasons.append(f"tokens {candidate.tokens} above {MAX_TOKEN_RATIO:.0%} of {name} ({base.tokens})")
+        if candidate.found < MIN_FOUND_RATIO * base.found:
+            reasons.append(f"found {candidate.found} below {MIN_FOUND_RATIO:.0%} of {name} ({base.found})")
     return PracticalVerdict(not reasons, tuple(reasons))

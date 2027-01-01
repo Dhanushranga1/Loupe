@@ -1,0 +1,632 @@
+{
+ "commit": "9d783ac00f",
+ "map_tokens": 2486,
+ "totals": {
+  "whole_files": {
+   "tokens": 42431,
+   "found": 1
+  },
+  "grep_defs": {
+   "tokens": 31460,
+   "found": 0
+  },
+  "loupe": {
+   "tokens": 2033,
+   "found": 9
+  },
+  "loupe_files": {
+   "tokens": 10538,
+   "found": 10
+  },
+  "loupe_rewrite": {
+   "tokens": 8414,
+   "found": 9
+  },
+  "loupe_mapped": {
+   "tokens": 13158,
+   "found": 9
+  }
+ },
+ "rows": [
+  {
+   "task": "Flag classes that do too many things",
+   "strategy": "whole_files",
+   "tokens": 41271,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Flag classes that do too many things",
+   "strategy": "grep_defs",
+   "tokens": 15654,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Flag classes that do too many things",
+   "strategy": "loupe",
+   "tokens": 1223,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Flag classes that do too many things",
+   "strategy": "loupe_files",
+   "tokens": 12931,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Flag classes that do too many things",
+   "strategy": "loupe_rewrite",
+   "tokens": 14636,
+   "found": 1,
+   "queries": [
+    "god class",
+    "monolithic class",
+    "multiple responsibilities class"
+   ]
+  },
+  {
+   "task": "Flag classes that do too many things",
+   "strategy": "loupe_mapped",
+   "tokens": 9742,
+   "found": 1,
+   "queries": [
+    "god class multiple responsibilities",
+    "practical verdict class complexity",
+    "practical verdict multiple responsibilities"
+   ]
+  },
+  {
+   "task": "Rank symbols by how many others depend on them",
+   "strategy": "whole_files",
+   "tokens": 41248,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Rank symbols by how many others depend on them",
+   "strategy": "grep_defs",
+   "tokens": 40971,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Rank symbols by how many others depend on them",
+   "strategy": "loupe",
+   "tokens": 2986,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Rank symbols by how many others depend on them",
+   "strategy": "loupe_files",
+   "tokens": 19997,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Rank symbols by how many others depend on them",
+   "strategy": "loupe_rewrite",
+   "tokens": 13166,
+   "found": 0,
+   "queries": [
+    "symbol dependency count",
+    "rank dependents",
+    "dependency graph size"
+   ]
+  },
+  {
+   "task": "Rank symbols by how many others depend on them",
+   "strategy": "loupe_mapped",
+   "tokens": 21875,
+   "found": 1,
+   "queries": [
+    "expand_dependencies",
+    "ImpactReport",
+    "compute_pagerank"
+   ]
+  },
+  {
+   "task": "Catch slow synchronous calls inside async endpoints",
+   "strategy": "whole_files",
+   "tokens": 33761,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Catch slow synchronous calls inside async endpoints",
+   "strategy": "grep_defs",
+   "tokens": 39661,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Catch slow synchronous calls inside async endpoints",
+   "strategy": "loupe",
+   "tokens": 1193,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Catch slow synchronous calls inside async endpoints",
+   "strategy": "loupe_files",
+   "tokens": 7421,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Catch slow synchronous calls inside async endpoints",
+   "strategy": "loupe_rewrite",
+   "tokens": 7931,
+   "found": 1,
+   "queries": [
+    "blocking call detection",
+    "async endpoint latency",
+    "synchronous call timeout"
+   ]
+  },
+  {
+   "task": "Catch slow synchronous calls inside async endpoints",
+   "strategy": "loupe_mapped",
+   "tokens": 6441,
+   "found": 1,
+   "queries": [
+    "check_blocking_calls_in_async",
+    "looks_like_http_route",
+    "check_missing_response_model"
+   ]
+  },
+  {
+   "task": "Read the columns of a database model from its code",
+   "strategy": "whole_files",
+   "tokens": 50084,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Read the columns of a database model from its code",
+   "strategy": "grep_defs",
+   "tokens": 30123,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Read the columns of a database model from its code",
+   "strategy": "loupe",
+   "tokens": 1975,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Read the columns of a database model from its code",
+   "strategy": "loupe_files",
+   "tokens": 6178,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Read the columns of a database model from its code",
+   "strategy": "loupe_rewrite",
+   "tokens": 3651,
+   "found": 1,
+   "queries": [
+    "database model columns",
+    "ORM field definitions",
+    "table schema attributes"
+   ]
+  },
+  {
+   "task": "Read the columns of a database model from its code",
+   "strategy": "loupe_mapped",
+   "tokens": 9864,
+   "found": 1,
+   "queries": [
+    "database model columns",
+    "model read attributes",
+    "database model schema extraction"
+   ]
+  },
+  {
+   "task": "Summarize the big pieces of the system for the project instructions",
+   "strategy": "whole_files",
+   "tokens": 48937,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Summarize the big pieces of the system for the project instructions",
+   "strategy": "grep_defs",
+   "tokens": 29927,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Summarize the big pieces of the system for the project instructions",
+   "strategy": "loupe",
+   "tokens": 2350,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Summarize the big pieces of the system for the project instructions",
+   "strategy": "loupe_files",
+   "tokens": 18834,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Summarize the big pieces of the system for the project instructions",
+   "strategy": "loupe_rewrite",
+   "tokens": 7871,
+   "found": 1,
+   "queries": [
+    "architecture overview",
+    "module responsibilities",
+    "system components summary"
+   ]
+  },
+  {
+   "task": "Summarize the big pieces of the system for the project instructions",
+   "strategy": "loupe_mapped",
+   "tokens": 13619,
+   "found": 0,
+   "queries": [
+    "graph builder",
+    "retrieval semantic",
+    "context builder"
+   ]
+  },
+  {
+   "task": "Learn how docstrings are usually written here",
+   "strategy": "whole_files",
+   "tokens": 34484,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Learn how docstrings are usually written here",
+   "strategy": "grep_defs",
+   "tokens": 20954,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Learn how docstrings are usually written here",
+   "strategy": "loupe",
+   "tokens": 1712,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Learn how docstrings are usually written here",
+   "strategy": "loupe_files",
+   "tokens": 8904,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Learn how docstrings are usually written here",
+   "strategy": "loupe_rewrite",
+   "tokens": 6356,
+   "found": 1,
+   "queries": [
+    "docstring format",
+    "function documentation",
+    "usage examples"
+   ]
+  },
+  {
+   "task": "Learn how docstrings are usually written here",
+   "strategy": "loupe_mapped",
+   "tokens": 12372,
+   "found": 1,
+   "queries": [
+    "docstringConvention",
+    "compute_docstrings",
+    "mine_docstrings"
+   ]
+  },
+  {
+   "task": "Split identifiers like camelCase and snake_case into separate search words",
+   "strategy": "whole_files",
+   "tokens": 36028,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Split identifiers like camelCase and snake_case into separate search words",
+   "strategy": "grep_defs",
+   "tokens": 27381,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Split identifiers like camelCase and snake_case into separate search words",
+   "strategy": "loupe",
+   "tokens": 1985,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Split identifiers like camelCase and snake_case into separate search words",
+   "strategy": "loupe_files",
+   "tokens": 18111,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Split identifiers like camelCase and snake_case into separate search words",
+   "strategy": "loupe_rewrite",
+   "tokens": 8877,
+   "found": 1,
+   "queries": [
+    "identifier splitting",
+    "camelCase split",
+    "snake_case split"
+   ]
+  },
+  {
+   "task": "Split identifiers like camelCase and snake_case into separate search words",
+   "strategy": "loupe_mapped",
+   "tokens": 9876,
+   "found": 1,
+   "queries": [
+    "split identifiers camel snake",
+    "split identifiers identifiers",
+    "split identifiers naming"
+   ]
+  },
+  {
+   "task": "Check whether the retrieved code contains the code that was actually changed",
+   "strategy": "whole_files",
+   "tokens": 51089,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Check whether the retrieved code contains the code that was actually changed",
+   "strategy": "grep_defs",
+   "tokens": 30123,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Check whether the retrieved code contains the code that was actually changed",
+   "strategy": "loupe",
+   "tokens": 2365,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Check whether the retrieved code contains the code that was actually changed",
+   "strategy": "loupe_files",
+   "tokens": 5524,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Check whether the retrieved code contains the code that was actually changed",
+   "strategy": "loupe_rewrite",
+   "tokens": 11241,
+   "found": 1,
+   "queries": [
+    "code diff verification",
+    "retrieved code comparison",
+    "change detection algorithm"
+   ]
+  },
+  {
+   "task": "Check whether the retrieved code contains the code that was actually changed",
+   "strategy": "loupe_mapped",
+   "tokens": 11199,
+   "found": 0,
+   "queries": [
+    "diff_hunks_between_commits",
+    "backfill_outcome",
+    "retrieve_code_changes"
+   ]
+  },
+  {
+   "task": "Decide what text represents a symbol when turning it into an embedding",
+   "strategy": "whole_files",
+   "tokens": 47010,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Decide what text represents a symbol when turning it into an embedding",
+   "strategy": "grep_defs",
+   "tokens": 44913,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Decide what text represents a symbol when turning it into an embedding",
+   "strategy": "loupe",
+   "tokens": 1812,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Decide what text represents a symbol when turning it into an embedding",
+   "strategy": "loupe_files",
+   "tokens": 4286,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Decide what text represents a symbol when turning it into an embedding",
+   "strategy": "loupe_rewrite",
+   "tokens": 6231,
+   "found": 1,
+   "queries": [
+    "symbol embedding extraction",
+    "token classification heuristic",
+    "text to symbol mapping"
+   ]
+  },
+  {
+   "task": "Decide what text represents a symbol when turning it into an embedding",
+   "strategy": "loupe_mapped",
+   "tokens": 22428,
+   "found": 1,
+   "queries": [
+    "embed_text_for_symbol",
+    "symbol_document_text",
+    "compute_content_hash"
+   ]
+  },
+  {
+   "task": "Search using an imagined answer instead of the question",
+   "strategy": "whole_files",
+   "tokens": 40067,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Search using an imagined answer instead of the question",
+   "strategy": "grep_defs",
+   "tokens": 29806,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Search using an imagined answer instead of the question",
+   "strategy": "loupe",
+   "tokens": 2725,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Search using an imagined answer instead of the question",
+   "strategy": "loupe_files",
+   "tokens": 17192,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Search using an imagined answer instead of the question",
+   "strategy": "loupe_rewrite",
+   "tokens": 5675,
+   "found": 0,
+   "queries": [
+    "mock search result",
+    "synthetic answer generation",
+    "fake query handler"
+   ]
+  },
+  {
+   "task": "Search using an imagined answer instead of the question",
+   "strategy": "loupe_mapped",
+   "tokens": 22473,
+   "found": 1,
+   "queries": [
+    "search query",
+    "find results",
+    "query search"
+   ]
+  },
+  {
+   "task": "Compare an API's contract before and after a change",
+   "strategy": "whole_files",
+   "tokens": 38652,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Compare an API's contract before and after a change",
+   "strategy": "grep_defs",
+   "tokens": 25811,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Compare an API's contract before and after a change",
+   "strategy": "loupe",
+   "tokens": 2246,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Compare an API's contract before and after a change",
+   "strategy": "loupe_files",
+   "tokens": 5196,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Compare an API's contract before and after a change",
+   "strategy": "loupe_rewrite",
+   "tokens": 10832,
+   "found": 1,
+   "queries": [
+    "api contract diff",
+    "signature comparison",
+    "before after api"
+   ]
+  },
+  {
+   "task": "Compare an API's contract before and after a change",
+   "strategy": "loupe_mapped",
+   "tokens": 10142,
+   "found": 1,
+   "queries": [
+    "contract_diff",
+    "diff_contracts",
+    "breaking change"
+   ]
+  },
+  {
+   "task": "List risky code that has no tests",
+   "strategy": "whole_files",
+   "tokens": 46551,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "List risky code that has no tests",
+   "strategy": "grep_defs",
+   "tokens": 42199,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "List risky code that has no tests",
+   "strategy": "loupe",
+   "tokens": 1833,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "List risky code that has no tests",
+   "strategy": "loupe_files",
+   "tokens": 1888,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "List risky code that has no tests",
+   "strategy": "loupe_rewrite",
+   "tokens": 4505,
+   "found": 0,
+   "queries": [
+    "unittest missing",
+    "test coverage 0",
+    "no test file"
+   ]
+  },
+  {
+   "task": "List risky code that has no tests",
+   "strategy": "loupe_mapped",
+   "tokens": 7866,
+   "found": 0,
+   "queries": [
+    "dead code",
+    "no tests",
+    "uncovered code"
+   ]
+  }
+ ]
+}
