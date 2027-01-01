@@ -1,7 +1,8 @@
 from pathlib import Path
+from typing import cast
 
 from loupe_agents.context.grep_baseline import grep_defs_context
-from loupe_agents.context.server import SymbolHit
+from loupe_agents.context.server import LoupeServer, SymbolHit
 from loupe_agents.llm.fake import FakeClient, text_response
 from loupe_agents.measure.practical_judge import PracticalTotals, judge_rewrite, targets_found
 from loupe_agents.measure.practical_tasks import PRACTICAL_TASKS, PracticalTask
@@ -80,10 +81,43 @@ def test_interleave_handles_uneven_and_empty_lists() -> None:
 
 
 def test_interleave_rule_needs_gain_over_rrf_and_files() -> None:
-    from loupe_agents.measure.practical_judge import judge_interleave
+    from loupe_agents.measure.practical_judge import judge_gain
 
     base = {"whole": PracticalTotals(1000, 0), "grep": PracticalTotals(800, 0)}
     files, rrf = PracticalTotals(500, 6), PracticalTotals(500, 7)
-    assert judge_interleave(PracticalTotals(500, 9), base, files, rrf).passed
-    assert not judge_interleave(PracticalTotals(500, 8), base, files, rrf).passed  # only +1 over RRF
-    assert not judge_interleave(PracticalTotals(600, 9), base, files, rrf).passed  # above 70% of grep
+    assert judge_gain(PracticalTotals(500, 9), base, files, rrf).passed
+    assert not judge_gain(PracticalTotals(500, 8), base, files, rrf).passed  # only +1 over RRF
+    assert not judge_gain(PracticalTotals(600, 9), base, files, rrf).passed  # above 70% of grep
+
+
+def test_rewrite_prompt_carries_the_map_only_when_given() -> None:
+    plain, mapped = FakeClient([text_response("a b")]), FakeClient([text_response("a b")])
+    rewrite_queries("task", plain)
+    rewrite_queries("task", mapped, repo_map="core/x.py: alpha beta")
+    assert "core/x.py" not in plain.calls[0][0].content
+    assert "core/x.py: alpha beta" in mapped.calls[0][0].content and "Use names" in mapped.calls[0][0].content
+
+
+def test_repo_map_drops_tests_private_names_and_fits_the_cap() -> None:
+    from loupe_agents.context.repo_map import build_repo_map
+
+    class Listing:
+        def outline(self, pattern: str) -> list[SymbolHit]:
+            def sym(path: str, name: str, line: int) -> SymbolHit:
+                return SymbolHit(f"{path}{name}", name, path, line, line + 1, f"def {name}()")
+
+            return [
+                sym("core/a.py", "beta", 9),
+                sym("core/a.py", "alpha", 1),
+                sym("core/a.py", "_hidden", 3),
+                sym("core/a.py", "Klass.method", 5),
+                sym("core/tests/test_a.py", "test_it", 1),
+                sym("core/conftest.py", "fixture", 1),
+                sym("core/b.py", "gamma", 1),
+            ]
+
+    server = cast("LoupeServer", Listing())
+    assert build_repo_map(server, len) == "core/a.py: alpha beta\ncore/b.py: gamma"
+    assert build_repo_map(server, len, max_tokens=35) == "core/a.py: alpha\ncore/b.py: gamma"
+    assert build_repo_map(server, len, max_tokens=20) == "core/a.py: alpha"
+    assert build_repo_map(server, len, max_tokens=8) == ""

@@ -31,9 +31,15 @@ def parse_queries(reply: str) -> list[str]:
     return queries[:MAX_QUERIES]
 
 
-def rewrite_queries(task: str, client: ChatClient) -> list[str]:
+MAP_SENTENCE = (
+    "These are the files of the repository and their main names. Use names that appear here when the task matches them."
+)
+
+
+def rewrite_queries(task: str, client: ChatClient, repo_map: str | None = None) -> list[str]:
     """The model's queries, or the task itself when the model gave none."""
-    reply = client.chat([Message("system", REWRITE_PROMPT), Message("user", task)], max_tokens=MAX_REPLY_TOKENS)
+    system = REWRITE_PROMPT if repo_map is None else f"{REWRITE_PROMPT} {MAP_SENTENCE}\n\n{repo_map}"
+    reply = client.chat([Message("system", system), Message("user", task)], max_tokens=MAX_REPLY_TOKENS)
     return parse_queries(reply.message.content) or [task]
 
 
