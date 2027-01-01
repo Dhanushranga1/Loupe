@@ -1,0 +1,117 @@
+{
+ "decision": "0020",
+ "commit": "86b62bb",
+ "rows": [
+  {
+   "run": "A-W",
+   "items": {
+    "entry point": true,
+    "keyword search": true,
+    "embedding search": true,
+    "fusion": true,
+    "centrality": true,
+    "reranking": true,
+    "diversity": true,
+    "order": true
+   },
+   "score": 8,
+   "possible": 8,
+   "invented": [],
+   "cost_usd": 0.43432740000000003,
+   "turns": 1,
+   "tool_calls": {
+    "Agent": 1,
+    "Bash": 4,
+    "Glob": 2,
+    "Read": 5,
+    "Grep": 12
+   },
+   "loupe_calls": 0,
+   "cache_read": 32098,
+   "output_tokens": 820,
+   "seconds": 69,
+   "stop": "success",
+   "answer": "Here's the pipeline, module and function for each step, in order:\n\n1. **`mcp_server/loupe_mcp_server/mcp_tools.py` \u2014 `search_symbols_route`**: HTTP/MCP entry point; pulls index/config/LLM client from app state and delegates.\n2. **`mcp_server/loupe_mcp_server/mcp_tools.py` \u2014 `search_symbols_impl`**: orchestrates the whole pipeline \u2014 retrieval, fusion, rerank, MMR selection.\n3. **`core/loupe_core/retrieval/lexical.py` \u2014 `LexicalIndex.query`**: tokenizes the query, scores all symbols with BM25, returns top candidates.\n4. **`core/loupe_core/retrieval/semantic.py` \u2014 `SemanticIndex.query`**: embeds the query, runs KNN similarity search over cached symbol embeddings, returns top candidates.\n5. *(optional)* **`core/loupe_core/retrieval/hyde.py` \u2014 `hyde_search`**: if enabled, generates a hypothetical-answer embedding via an LLM and semantic-searches with it \u2014 a fourth candidate list (currently inert per PROGRESS.md, since nothing sets `app.state.hyde_llm_client`).\n6. **`core/loupe_core/retrieval/fusion.py` \u2014 `fuse`**: combines lexical, semantic, PageRank/centrality, optional churn, and optional HyDE rankings via Reciprocal Rank Fusion (k=60), narrows to top 20.\n7. **`core/loupe_core/retrieval/rerank.py` \u2014 `rerank`**: cross-encoder (ms-marco-MiniLM-L-6-v2) jointly scores (query, candidate text) pairs, replacing RRF scores with relevance scores.\n8. **`core/loupe_core/retrieval/mmr.py` \u2014 `mmr_select`**: Maximal Marginal Relevance (\u03bb=0.7) picks the final `top_k`, trading relevance against redundancy with already-picked symbols.\n9. **`mcp_server/loupe_mcp_server/mcp_tools.py` \u2014 `_to_summary`**: converts each `(symbol_id, score)` into a `SymbolSummary`, producing the final ranked list returned to the caller.\n\nNote: `retrieval/router.py`'s intent classification exists but isn't wired into this call chain \u2014 it's used elsewhere (zoom-level selection)."
+  },
+  {
+   "run": "A-L",
+   "items": {
+    "entry point": true,
+    "keyword search": true,
+    "embedding search": true,
+    "fusion": true,
+    "centrality": true,
+    "reranking": true,
+    "diversity": true,
+    "order": true
+   },
+   "score": 8,
+   "possible": 8,
+   "invented": [],
+   "cost_usd": 0.38275349999999997,
+   "turns": 7,
+   "tool_calls": {
+    "mcp__loupe__search_symbols": 4,
+    "mcp__loupe__get_symbol": 2
+   },
+   "loupe_calls": 6,
+   "cache_read": 161505,
+   "output_tokens": 1898,
+   "seconds": 40,
+   "stop": "success",
+   "answer": "Here's the full path from query to ranked symbols:\n\n1. **`search_symbols_route`** (`mcp_server/loupe_mcp_server/mcp_tools.py`) \u2014 the MCP route. Pulls `index`, `config`, `hyde_llm_client` off app state and calls `search_symbols_impl`.\n\n2. **`search_symbols_impl`** (same file) \u2014 orchestrates everything below:\n\n3. **Scope resolution**: `_resolve_scope` + `resolve_scope_membership` (`core/loupe_core/context/scope.py`) determine which symbols are in/out of scope, for either hard filtering or soft PageRank biasing later.\n\n4. **Lexical signal**: `index.lexical_index.query` \u2192 `LexicalIndex.query` (`core/loupe_core/retrieval/lexical.py`), a BM25 search returning `(symbol_id, score)` pairs, candidate pool size `CANDIDATE_POOL_SIZE`.\n\n5. **Semantic signal**: `index.semantic_index.query` \u2192 `SemanticIndex.query` (`core/loupe_core/retrieval/semantic.py`), embedding-similarity search over the same candidate pool size.\n\n6. **Hard-scope filter** (if requested): `apply_hard_scope` (`context/scope.py`) trims both result pools to scope membership before ranking.\n\n7. **Optional HyDE signal**: if `config`/`llm_client` are set and the feature flag is on, `hyde_search` (`core/loupe_core/retrieval/hyde.py`) generates a hypothetical answer and re-embeds it as a fourth ranked list \u2014 in practice always skipped since no server wires up `hyde_llm_client`.\n\n8. **Fusion**: `fuse` (`core/loupe_core/retrieval/fusion.py`) runs Reciprocal Rank Fusion over lexical, semantic, (optional HyDE) lists, folding in PageRank centrality (`index.graph.pagerank_scores`, personalized via `index.graph.graph` and soft-scope seeds) and churn scores (`_load_churn_scores`, from `retrieval/churn.py`). Produces a fixed top-20 `(symbol_id, score)` list.\n\n9. **Cross-encoder rerank**: `rerank` (`core/loupe_core/retrieval/rerank.py`) jointly encodes `(query, candidate_text)` pairs and replaces RRF's score with the cross-encoder's relevance judgment.\n\n10. **Diversity selection**: `mmr_select` (`core/loupe_core/retrieval/mmr.py`) runs Maximal Marginal Relevance over the reranked list using each symbol's embedding (`index.semantic_index.get_embedding`), cutting down to the caller's requested `top_k` while reducing near-duplicates.\n\n11. **Response shaping**: `_to_summary` (`mcp_tools.py`) converts each selected `(symbol_id, score)` into the `SymbolSummary` objects returned to the client."
+  },
+  {
+   "run": "B-W",
+   "items": {
+    "entry point": true,
+    "cost estimate": true,
+    "charging": true,
+    "dropping": true,
+    "refusal": true,
+    "big symbols": true
+   },
+   "score": 6,
+   "possible": 6,
+   "invented": [],
+   "cost_usd": 0.2695355,
+   "turns": 9,
+   "tool_calls": {
+    "Grep": 5,
+    "Read": 3
+   },
+   "loupe_calls": 0,
+   "cache_read": 232135,
+   "output_tokens": 2477,
+   "seconds": 34,
+   "stop": "success",
+   "answer": "I have enough to answer precisely.\n\n**1. Cost estimation** \u2014 `mcp_server/loupe_mcp_server/mcp_tools.py:get_symbol_impl` slices the symbol's source bytes and calls `core/loupe_core/governor/budget.py`. For a normal request this is `symbol_extraction_marginal_cost`: the symbol's own body cost (`symbol_extraction_cost`) plus, only if its ancestor's signature+docstring hasn't been charged yet this session, `ancestor_context_text`'s cost too. Each text is tokenized by `estimate_tokens`, which runs tiktoken's `cl100k_base` encoding and multiplies by `SAFETY_MULTIPLIER` (1.1), rounding up \u2014 a deliberately conservative estimate. (If the symbol is large and decomposable, `get_symbol_impl` instead costs just the signature + children's signatures \u2014 charging only for what's actually returned.)\n\n**2. Charging** \u2014 the cost becomes a `KnapsackCandidate` passed to `core/loupe_core/governor/session.py:request_symbols`. That function: decays relevance of current residents one turn (`EvictionCache.decay_step`); if the symbol is already resident, the request is free; otherwise it checks `candidate.token_cost > HARD_CEILING` (20,000) and denies outright if so; otherwise it runs `knapsack_greedy` against `token_budget_total - token_used`.\n\n**3. What gets dropped** \u2014 if the new symbol doesn't fit, `request_symbols` evicts the lowest-scoring residents one at a time via `EvictionCache.evict_lowest()` (lowest relevance/oldest-referenced first), freeing their cost from `session.token_used`, until the cheapest still-unselected candidate would fit \u2014 then retries `knapsack_greedy` exactly once. Anything still unselected after that ends up in `result.denied`.\n\n**4. What the caller sees** \u2014 back in `get_symbol_impl`, if `symbol_id in result.denied`, it returns `mcp_tools.py:_denied_response(cost)`: a `DeniedResponse` with `reason=\"exceeds_hard_ceiling\"` (if over 20k) or `\"session_budget_exhausted\"`, plus a `suggestion` (e.g. call `expand_dependencies` for a signature-only view). Otherwise it returns the sanitized source (prefixed with ancestor context the first time), marking `shared_context_charged` so siblings are billed marginally next time."
+  },
+  {
+   "run": "B-L",
+   "items": {
+    "entry point": true,
+    "cost estimate": true,
+    "charging": true,
+    "dropping": true,
+    "refusal": true,
+    "big symbols": true
+   },
+   "score": 6,
+   "possible": 6,
+   "invented": [],
+   "cost_usd": 0.24267330000000004,
+   "turns": 6,
+   "tool_calls": {
+    "mcp__loupe__search_symbols": 3,
+    "mcp__loupe__get_symbol": 2
+   },
+   "loupe_calls": 5,
+   "cache_read": 176941,
+   "output_tokens": 1503,
+   "seconds": 36,
+   "stop": "success",
+   "answer": "Here's the full path from `get_symbol` call to response, by module and function:\n\n**1. Cost estimation** \u2014 `mcp_server/loupe_mcp_server/mcp_tools.py::get_symbol_impl`. It looks up the symbol and its source bytes, then calls `symbol_extraction_cost` (full-body cost) to check the \u00a71 decomposition rule. For the normal (non-decomposed) path, it computes `symbol_extraction_marginal_cost`, which is cheaper if the symbol's parent's shared context (signature + docstring, via `ancestor_context_text` in `budget.py`) was already billed this session \u2014 tracked in `session.shared_context_charged`. Both cost functions ultimately rely on `estimate_tokens` (`core/loupe_core/governor/budget.py`), which counts cl100k_base tokens and applies a \u00d71.1 safety margin, rounded up, so the governor never underestimates.\n\n**2. Charging** \u2014 the cost is wrapped in a `KnapsackCandidate` and passed to `request_symbols` (`core/loupe_core/governor/session.py`). That function:\n- decays relevance on all currently resident symbols one turn (`session.eviction.decay_step`);\n- if the requested symbol is already resident, charges nothing new and just refreshes it;\n- otherwise checks `HARD_CEILING` \u2014 a single symbol costing more than that is denied immediately, no eviction attempted;\n- tries `knapsack_greedy` (`core/loupe_core/governor/knapsack.py`) against `session.token_budget_total - session.token_used`.\n\n**3. Eviction** \u2014 if the new symbol doesn't fit, `session.eviction.evict_lowest()` (`core/loupe_core/governor/eviction.py`'s `EvictionCache`) repeatedly evicts the lowest-relevance resident symbol, freeing its token cost from `session.token_used`, until there's room or nothing left to evict. The knapsack pass is retried once with the freed budget.\n\n**4. Outcome** \u2014 if the symbol is selected, `get_symbol_impl` decodes its source bytes, runs `sanitize_source`, optionally prepends the ancestor's shared context (marking it charged), and returns a `GetSymbolResponse` (with `already_resident` flag). If still denied, `_denied_response` (`mcp_tools.py`) returns a `DeniedResponse` with `status: \"denied\"` and a `reason` \u2014 `\"exceeds_hard_ceiling\"` or `\"session_budget_exhausted\"` \u2014 plus a concrete suggestion (call `expand_dependencies` for a lighter signature-only view, or continue the conversation so less-relevant symbols get evicted)."
+  }
+ ]
+}

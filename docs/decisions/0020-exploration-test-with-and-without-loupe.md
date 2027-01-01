@@ -67,3 +67,36 @@ copy's `.claude/` folder, so no project hooks run, in all four runs alike. Nothi
 the design or the rule changed. Note: the edit-task runs of 0015-0017 had the same hooks
 active in every run, with and without Loupe, and scored tests rather than final messages,
 so their results are not affected.
+
+## Update: result (2027-01-01)
+
+Four valid runs, once each, as written (after the setup correction above). Raw rows with the
+full answers: `benchmarks/results/20270101-exploration-test-official.json`. The first Loupe
+attempts failed to start (the scratch dependency folder had been cleaned up) before any
+model call and were rerun unchanged.
+
+| Run | Rubric | Invented names | Cost (USD) | Tool calls | Loupe calls |
+|---|---|---|---|---|---|
+| A-W (search pipeline, without Loupe) | 8 of 8 | 0 | 0.434 | 24 (Grep 12, Read 5, Bash 4, Glob 2, Agent 1) | 0 |
+| A-L (with Loupe) | 8 of 8 | 0 | 0.383 | 6 | 6 |
+| B-W (token budget, without Loupe) | 6 of 6 | 0 | 0.270 | 8 (Grep 5, Read 3) | 0 |
+| B-L (with Loupe) | 6 of 6 | 0 | 0.243 | 5 | 5 |
+
+**Verdict by the rule.** Task A: no worse (same score, same invented names, cost 88%).
+Task B: no worse (same score and names, cost 90%). Neither is a win (a win needed cost at
+most 70%), so the test does not meet the rule for "supports Loupe". It is also not a loss.
+
+What the runs show:
+- **Same answer quality, less cost, far less work.** With Loupe the agent answered from
+  5 to 6 calls against 8 to 24 without it, never reading a whole file or grepping. Both
+  answers scored full marks and named no invented function.
+- **The cost gap is small.** 10 to 12% cheaper is inside the noise seen in 0015-0017 (a
+  factor of two between identical runs), and the rubric was already maxed out without
+  Loupe, so it cannot show better answers. Without Loupe, run A used a sub-agent, which
+  makes its turn count and cache figures not comparable.
+- **Most of the saving that exists is in the calls, not the price.** The price is
+  dominated by the long cached conversation, not by the few tokens each tool returns.
+
+What this supports: on exploration tasks Loupe is at least as good as Grep and Read and
+somewhat cheaper. It does not support "at most 70% of the cost", and four runs cannot
+settle a 10% difference either way.
