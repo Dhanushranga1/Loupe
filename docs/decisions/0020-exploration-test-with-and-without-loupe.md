@@ -58,3 +58,12 @@ factor of two between identical runs). Two tasks, one repository. The rubric is 
 the tasks were written by the person who knows the code. A null or negative result would
 say Loupe does not help even here, for this agent and this repository; a positive one would
 be a hint to repeat with more runs, not a proof.
+
+**Setup correction, made before any valid result (2027-01-01).** The first run (`A-W`,
+$0.36) was discarded: the repository's own stop hook (`.claude/settings`) ran inside the
+copy, failed because the copy is not a git repository, and the agent's final message
+reported the hook failure instead of answering the question. The runner now deletes the
+copy's `.claude/` folder, so no project hooks run, in all four runs alike. Nothing else in
+the design or the rule changed. Note: the edit-task runs of 0015-0017 had the same hooks
+active in every run, with and without Loupe, and scored tests rather than final messages,
+so their results are not affected.

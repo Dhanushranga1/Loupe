@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 import time
@@ -83,6 +84,7 @@ def main(arguments: list[str]) -> int:
     run = options.scratch / f"{options.task}-{options.condition}"
     tree, config = run / "tree", run / "mcp.json"
     export_commit(repo, COMMIT, tree, repo)
+    shutil.rmtree(tree / ".claude", ignore_errors=True)  # the repo's own hooks would answer in place of the agent
     began = time.time()
     if options.condition == "W":
         config.write_text(json.dumps({"mcpServers": {}}))
