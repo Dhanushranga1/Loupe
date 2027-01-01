@@ -47,3 +47,17 @@ def merge_hits(ranked_lists: Sequence[Sequence[SymbolHit]], limit: int) -> list[
             by_id.setdefault(hit.id, hit)
     order = sorted(scores, key=lambda symbol_id: (-scores[symbol_id], symbol_id))
     return [by_id[symbol_id] for symbol_id in order[:limit]]
+
+
+def interleave_hits(ranked_lists: Sequence[Sequence[SymbolHit]], limit: int) -> list[SymbolHit]:
+    """Rank 1 of every query, then rank 2 of every query, and so on (decision 0018).
+
+    Unlike `merge_hits`, a symbol one query ranks highly is never pushed out by noise the
+    other queries happen to share.
+    """
+    chosen: dict[str, SymbolHit] = {}
+    for rank in range(max((len(hits) for hits in ranked_lists), default=0)):
+        for hits in ranked_lists:
+            if rank < len(hits) and len(chosen) < limit:
+                chosen.setdefault(hits[rank].id, hits[rank])
+    return list(chosen.values())

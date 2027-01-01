@@ -1,4 +1,4 @@
-"""Run the hand-written task set once: python -m loupe_agents.measure.practical --server-python <py> --workdir <dir>"""
+"""Run a hand-written task set once: python -m loupe_agents.measure.practical --tasks 0018 --commit <sha> ..."""
 
 from __future__ import annotations
 
@@ -17,44 +17,59 @@ from loupe_agents.context.server import LoupeServer
 from loupe_agents.context.types import ContextBundle
 from loupe_agents.ledger.token_ledger import TokenLedger
 from loupe_agents.llm.groq import GroqClient
-from loupe_agents.roles.rewrite_context import build_context_with_rewrite
+from loupe_agents.llm.metered import MeteredClient
+from loupe_agents.roles.rewrite import interleave_hits, merge_hits, rewrite_queries
+from loupe_agents.roles.rewrite_context import context_from_queries
 
 from .__main__ import token_counter
-from .practical_judge import PracticalTotals, PracticalVerdict, judge_rewrite, targets_found
+from .practical_judge import PracticalTotals, PracticalVerdict, judge_interleave, judge_rewrite, targets_found
 from .practical_tasks import PRACTICAL_TASKS, PracticalTask
+from .practical_tasks_merge import MERGE_TASKS
 from .runner import export_commit, running_server
 
-STRATEGIES = ("whole_files", "grep_defs", "loupe", "loupe_files", "loupe_rewrite")
+BASE_STRATEGIES = ("whole_files", "grep_defs", "loupe", "loupe_files", "loupe_rewrite")
+TASK_SETS = {"0013": PRACTICAL_TASKS, "0018": MERGE_TASKS}
 SINGLE_CAP = 3000
 EXPANDED_CAP = 20000
 BUDGET = 20000
+Context = tuple[ContextBundle, int, list[str]]  # context, model tokens, queries the model wrote
 
 
 def contexts_for(
-    task: PracticalTask, root: Path, server: LoupeServer, client: GroqClient
-) -> dict[str, tuple[ContextBundle, int, list[str]]]:
-    """strategy -> (context, model tokens, queries the model wrote)."""
+    task: PracticalTask, root: Path, server: LoupeServer, client: GroqClient, with_interleave: bool
+) -> dict[str, Context]:
     count = token_counter()
     hits = with_file_siblings(server.search(task.text, 10), server, 6)
-    rewrite = build_context_with_rewrite(task.text, server, client, TokenLedger(BUDGET), EXPANDED_CAP, count)
-    return {
+    ledger = TokenLedger(BUDGET)
+    queries = rewrite_queries(task.text, MeteredClient(client, ledger, "rewrite"))
+    rewrite_tokens = ledger.used  # one rewrite call serves both merges, and each is charged for it
+    contexts: dict[str, Context] = {
         "whole_files": (whole_file_context(task.text, root, count), 0, []),
         "grep_defs": (grep_defs_context(task.text, root, count), 0, []),
         "loupe": (build_context(task.text, server, SINGLE_CAP, count), 0, []),
         "loupe_files": (build_from_hits(hits, server, EXPANDED_CAP, count), 0, []),
-        "loupe_rewrite": (rewrite.bundle, rewrite.llm_tokens, list(rewrite.queries)),
+        "loupe_rewrite": (
+            context_from_queries(queries, server, EXPANDED_CAP, count, merge_hits),
+            rewrite_tokens,
+            queries,
+        ),
     }
+    if with_interleave:
+        interleaved = context_from_queries(queries, server, EXPANDED_CAP, count, interleave_hits)
+        contexts["loupe_interleave"] = (interleaved, rewrite_tokens, queries)
+    return contexts
 
 
 def run(
-    root: Path, server: LoupeServer, client: GroqClient
+    root: Path, server: LoupeServer, client: GroqClient, tasks: tuple[PracticalTask, ...], with_interleave: bool
 ) -> tuple[dict[str, PracticalTotals], list[dict[str, object]]]:
-    tokens = {name: 0 for name in STRATEGIES}
-    found = {name: 0 for name in STRATEGIES}
+    names = (*BASE_STRATEGIES, *(("loupe_interleave",) if with_interleave else ()))
+    tokens = {name: 0 for name in names}
+    found = {name: 0 for name in names}
     rows: list[dict[str, object]] = []
-    for task in PRACTICAL_TASKS:
+    for task in tasks:
         print("task:", task.text, flush=True)
-        for name, (bundle, model_tokens, queries) in contexts_for(task, root, server, client).items():
+        for name, (bundle, model_tokens, queries) in contexts_for(task, root, server, client, with_interleave).items():
             count = targets_found(task, bundle.text)
             tokens[name] += bundle.tokens + model_tokens
             found[name] += count
@@ -67,16 +82,23 @@ def run(
                     "queries": queries,
                 }
             )
-    totals = {name: PracticalTotals(tokens[name] // len(PRACTICAL_TASKS), found[name]) for name in STRATEGIES}
-    return totals, rows
+    return {name: PracticalTotals(tokens[name] // len(tasks), found[name]) for name in names}, rows
 
 
-def render(totals: dict[str, PracticalTotals], verdict: PracticalVerdict) -> str:
-    targets = sum(len(task.targets) for task in PRACTICAL_TASKS)
+def verdict_for(totals: dict[str, PracticalTotals], with_interleave: bool) -> tuple[str, PracticalVerdict]:
+    baselines = {name: totals[name] for name in ("whole_files", "grep_defs")}
+    if with_interleave:
+        verdict = judge_interleave(
+            totals["loupe_interleave"], baselines, totals["loupe_files"], totals["loupe_rewrite"]
+        )
+        return "loupe_interleave", verdict
+    return "loupe_rewrite", judge_rewrite(totals["loupe_rewrite"], baselines, totals["loupe_files"])
+
+
+def render(totals: dict[str, PracticalTotals], subject: str, verdict: PracticalVerdict, target_count: int) -> str:
     lines = ["| Strategy | Mean tokens | Targets found |", "|---|---|---|"]
-    lines += [f"| {name} | {row.tokens} | {row.found}/{targets} |" for name, row in totals.items()]
-    lines.append("")
-    lines.append("loupe_rewrite: " + ("PASS" if verdict.passed else "FAIL"))
+    lines += [f"| {name} | {row.tokens} | {row.found}/{target_count} |" for name, row in totals.items()]
+    lines += ["", f"{subject}: " + ("PASS" if verdict.passed else "FAIL")]
     lines += [f"- {reason}" for reason in verdict.reasons]
     return "\n".join(lines)
 
@@ -84,29 +106,26 @@ def render(totals: dict[str, PracticalTotals], verdict: PracticalVerdict) -> str
 def main(arguments: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path("."))
-    parser.add_argument("--commit", required=True, help="the commit the task set was written at (decision 0013)")
+    parser.add_argument("--tasks", choices=sorted(TASK_SETS), required=True, help="which decision's task set")
+    parser.add_argument("--commit", required=True, help="the commit the task set was written at")
     parser.add_argument("--server-python", required=True)
     parser.add_argument("--workdir", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, default=Path("benchmarks/results"))
     options = parser.parse_args(arguments)
+    tasks, with_interleave = TASK_SETS[options.tasks], options.tasks == "0018"
     repo = options.repo.resolve()
     root = options.workdir / "tree"
     export_commit(repo, options.commit, root, repo)
     with running_server(options.server_python, root, options.workdir / "server.log") as server:
-        totals, rows = run(root, server, GroqClient.from_env())
-    verdict = judge_rewrite(
-        totals["loupe_rewrite"], {name: totals[name] for name in ("whole_files", "grep_defs")}, totals["loupe_files"]
-    )
-    report = render(totals, verdict)
+        totals, rows = run(root, server, GroqClient.from_env(), tasks, with_interleave)
+    subject, verdict = verdict_for(totals, with_interleave)
+    report = render(totals, subject, verdict, sum(len(task.targets) for task in tasks))
     print(report)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     options.out_dir.mkdir(parents=True, exist_ok=True)
-    (options.out_dir / f"{stamp}-practical-tasks.md").write_text(report + "\n")
-    (options.out_dir / f"{stamp}-practical-tasks.json").write_text(
-        json.dumps(
-            {"commit": options.commit, "totals": {k: asdict(v) for k, v in totals.items()}, "rows": rows}, indent=1
-        )
-    )
+    (options.out_dir / f"{stamp}-practical-tasks-{options.tasks}.md").write_text(report + "\n")
+    payload = {"commit": options.commit, "totals": {k: asdict(v) for k, v in totals.items()}, "rows": rows}
+    (options.out_dir / f"{stamp}-practical-tasks-{options.tasks}.json").write_text(json.dumps(payload, indent=1))
     return 0
 
 

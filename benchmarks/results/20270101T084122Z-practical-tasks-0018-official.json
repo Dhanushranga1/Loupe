@@ -1,0 +1,631 @@
+{
+ "commit": "7a560148b0",
+ "totals": {
+  "whole_files": {
+   "tokens": 42685,
+   "found": 0
+  },
+  "grep_defs": {
+   "tokens": 33524,
+   "found": 0
+  },
+  "loupe": {
+   "tokens": 2474,
+   "found": 6
+  },
+  "loupe_files": {
+   "tokens": 12572,
+   "found": 7
+  },
+  "loupe_rewrite": {
+   "tokens": 10052,
+   "found": 10
+  },
+  "loupe_interleave": {
+   "tokens": 9328,
+   "found": 10
+  }
+ },
+ "rows": [
+  {
+   "task": "Warn when an endpoint does not declare what it returns",
+   "strategy": "whole_files",
+   "tokens": 40898,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Warn when an endpoint does not declare what it returns",
+   "strategy": "grep_defs",
+   "tokens": 32876,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Warn when an endpoint does not declare what it returns",
+   "strategy": "loupe",
+   "tokens": 2115,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Warn when an endpoint does not declare what it returns",
+   "strategy": "loupe_files",
+   "tokens": 4505,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Warn when an endpoint does not declare what it returns",
+   "strategy": "loupe_rewrite",
+   "tokens": 4300,
+   "found": 1,
+   "queries": [
+    "endpoint return type",
+    "missing response annotation",
+    "returns not declared"
+   ]
+  },
+  {
+   "task": "Warn when an endpoint does not declare what it returns",
+   "strategy": "loupe_interleave",
+   "tokens": 4617,
+   "found": 1,
+   "queries": [
+    "endpoint return type",
+    "missing response annotation",
+    "returns not declared"
+   ]
+  },
+  {
+   "task": "Group related symbols into modules automatically",
+   "strategy": "whole_files",
+   "tokens": 43189,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Group related symbols into modules automatically",
+   "strategy": "grep_defs",
+   "tokens": 41522,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Group related symbols into modules automatically",
+   "strategy": "loupe",
+   "tokens": 2258,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Group related symbols into modules automatically",
+   "strategy": "loupe_files",
+   "tokens": 19932,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Group related symbols into modules automatically",
+   "strategy": "loupe_rewrite",
+   "tokens": 11497,
+   "found": 1,
+   "queries": [
+    "symbol grouping strategy",
+    "automatic module partitioning",
+    "symbol to module mapping"
+   ]
+  },
+  {
+   "task": "Group related symbols into modules automatically",
+   "strategy": "loupe_interleave",
+   "tokens": 11497,
+   "found": 1,
+   "queries": [
+    "symbol grouping strategy",
+    "automatic module partitioning",
+    "symbol to module mapping"
+   ]
+  },
+  {
+   "task": "Make the importance score depend on the current question instead of the whole repo",
+   "strategy": "whole_files",
+   "tokens": 50084,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Make the importance score depend on the current question instead of the whole repo",
+   "strategy": "grep_defs",
+   "tokens": 33832,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Make the importance score depend on the current question instead of the whole repo",
+   "strategy": "loupe",
+   "tokens": 2960,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Make the importance score depend on the current question instead of the whole repo",
+   "strategy": "loupe_files",
+   "tokens": 15264,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Make the importance score depend on the current question instead of the whole repo",
+   "strategy": "loupe_rewrite",
+   "tokens": 7978,
+   "found": 1,
+   "queries": [
+    "importance score question",
+    "score dependence current question",
+    "question relevance metric"
+   ]
+  },
+  {
+   "task": "Make the importance score depend on the current question instead of the whole repo",
+   "strategy": "loupe_interleave",
+   "tokens": 7683,
+   "found": 1,
+   "queries": [
+    "importance score question",
+    "score dependence current question",
+    "question relevance metric"
+   ]
+  },
+  {
+   "task": "Learn how this project usually handles errors",
+   "strategy": "whole_files",
+   "tokens": 33013,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Learn how this project usually handles errors",
+   "strategy": "grep_defs",
+   "tokens": 12829,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Learn how this project usually handles errors",
+   "strategy": "loupe",
+   "tokens": 2452,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Learn how this project usually handles errors",
+   "strategy": "loupe_files",
+   "tokens": 11316,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Learn how this project usually handles errors",
+   "strategy": "loupe_rewrite",
+   "tokens": 10246,
+   "found": 1,
+   "queries": [
+    "error handling policy",
+    "exception handling strategy",
+    "error logging module"
+   ]
+  },
+  {
+   "task": "Learn how this project usually handles errors",
+   "strategy": "loupe_interleave",
+   "tokens": 9686,
+   "found": 1,
+   "queries": [
+    "error handling policy",
+    "exception handling strategy",
+    "error logging module"
+   ]
+  },
+  {
+   "task": "Decide whether a decorated function is a web endpoint",
+   "strategy": "whole_files",
+   "tokens": 22308,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Decide whether a decorated function is a web endpoint",
+   "strategy": "grep_defs",
+   "tokens": 16387,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Decide whether a decorated function is a web endpoint",
+   "strategy": "loupe",
+   "tokens": 2938,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Decide whether a decorated function is a web endpoint",
+   "strategy": "loupe_files",
+   "tokens": 7009,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Decide whether a decorated function is a web endpoint",
+   "strategy": "loupe_rewrite",
+   "tokens": 3046,
+   "found": 1,
+   "queries": [
+    "endpoint decorator check",
+    "is web endpoint",
+    "decorated function web"
+   ]
+  },
+  {
+   "task": "Decide whether a decorated function is a web endpoint",
+   "strategy": "loupe_interleave",
+   "tokens": 3046,
+   "found": 1,
+   "queries": [
+    "endpoint decorator check",
+    "is web endpoint",
+    "decorated function web"
+   ]
+  },
+  {
+   "task": "Split historical tasks into older ones for training and newer ones for testing",
+   "strategy": "whole_files",
+   "tokens": 51089,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Split historical tasks into older ones for training and newer ones for testing",
+   "strategy": "grep_defs",
+   "tokens": 27824,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Split historical tasks into older ones for training and newer ones for testing",
+   "strategy": "loupe",
+   "tokens": 1673,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Split historical tasks into older ones for training and newer ones for testing",
+   "strategy": "loupe_files",
+   "tokens": 7209,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Split historical tasks into older ones for training and newer ones for testing",
+   "strategy": "loupe_rewrite",
+   "tokens": 5885,
+   "found": 1,
+   "queries": [
+    "historical tasks split",
+    "older tasks training",
+    "newer tasks testing"
+   ]
+  },
+  {
+   "task": "Split historical tasks into older ones for training and newer ones for testing",
+   "strategy": "loupe_interleave",
+   "tokens": 6059,
+   "found": 1,
+   "queries": [
+    "historical tasks split",
+    "older tasks training",
+    "newer tasks testing"
+   ]
+  },
+  {
+   "task": "Work out which symbols belong to the area the user is working in",
+   "strategy": "whole_files",
+   "tokens": 47166,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Work out which symbols belong to the area the user is working in",
+   "strategy": "grep_defs",
+   "tokens": 40948,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Work out which symbols belong to the area the user is working in",
+   "strategy": "loupe",
+   "tokens": 2976,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Work out which symbols belong to the area the user is working in",
+   "strategy": "loupe_files",
+   "tokens": 18762,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Work out which symbols belong to the area the user is working in",
+   "strategy": "loupe_rewrite",
+   "tokens": 19765,
+   "found": 1,
+   "queries": [
+    "symbol workspace",
+    "area symbol resolution",
+    "current project symbols"
+   ]
+  },
+  {
+   "task": "Work out which symbols belong to the area the user is working in",
+   "strategy": "loupe_interleave",
+   "tokens": 19671,
+   "found": 1,
+   "queries": [
+    "symbol workspace",
+    "area symbol resolution",
+    "current project symbols"
+   ]
+  },
+  {
+   "task": "Give every symbol a stable unique identifier",
+   "strategy": "whole_files",
+   "tokens": 46502,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Give every symbol a stable unique identifier",
+   "strategy": "grep_defs",
+   "tokens": 42606,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Give every symbol a stable unique identifier",
+   "strategy": "loupe",
+   "tokens": 2875,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Give every symbol a stable unique identifier",
+   "strategy": "loupe_files",
+   "tokens": 19184,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Give every symbol a stable unique identifier",
+   "strategy": "loupe_rewrite",
+   "tokens": 20206,
+   "found": 1,
+   "queries": [
+    "stable unique identifier",
+    "unique symbol id",
+    "symbol identifier"
+   ]
+  },
+  {
+   "task": "Give every symbol a stable unique identifier",
+   "strategy": "loupe_interleave",
+   "tokens": 20206,
+   "found": 1,
+   "queries": [
+    "stable unique identifier",
+    "unique symbol id",
+    "symbol identifier"
+   ]
+  },
+  {
+   "task": "Turn user ratings into a training label for the ranker",
+   "strategy": "whole_files",
+   "tokens": 48937,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Turn user ratings into a training label for the ranker",
+   "strategy": "grep_defs",
+   "tokens": 33832,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Turn user ratings into a training label for the ranker",
+   "strategy": "loupe",
+   "tokens": 2888,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Turn user ratings into a training label for the ranker",
+   "strategy": "loupe_files",
+   "tokens": 17358,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Turn user ratings into a training label for the ranker",
+   "strategy": "loupe_rewrite",
+   "tokens": 20209,
+   "found": 1,
+   "queries": [
+    "rating label conversion",
+    "user rating feature",
+    "ranker training data"
+   ]
+  },
+  {
+   "task": "Turn user ratings into a training label for the ranker",
+   "strategy": "loupe_interleave",
+   "tokens": 11135,
+   "found": 1,
+   "queries": [
+    "rating label conversion",
+    "user rating feature",
+    "ranker training data"
+   ]
+  },
+  {
+   "task": "Record what each API endpoint accepts and returns",
+   "strategy": "whole_files",
+   "tokens": 38874,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Record what each API endpoint accepts and returns",
+   "strategy": "grep_defs",
+   "tokens": 34336,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Record what each API endpoint accepts and returns",
+   "strategy": "loupe",
+   "tokens": 1834,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Record what each API endpoint accepts and returns",
+   "strategy": "loupe_files",
+   "tokens": 7984,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Record what each API endpoint accepts and returns",
+   "strategy": "loupe_rewrite",
+   "tokens": 3693,
+   "found": 0,
+   "queries": [
+    "endpoint input schema",
+    "api response format",
+    "request parameters documentation"
+   ]
+  },
+  {
+   "task": "Record what each API endpoint accepts and returns",
+   "strategy": "loupe_interleave",
+   "tokens": 4500,
+   "found": 0,
+   "queries": [
+    "endpoint input schema",
+    "api response format",
+    "request parameters documentation"
+   ]
+  },
+  {
+   "task": "Pull out facts about how this codebase is written, for the project instructions file",
+   "strategy": "whole_files",
+   "tokens": 46982,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Pull out facts about how this codebase is written, for the project instructions file",
+   "strategy": "grep_defs",
+   "tokens": 42952,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Pull out facts about how this codebase is written, for the project instructions file",
+   "strategy": "loupe",
+   "tokens": 2560,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Pull out facts about how this codebase is written, for the project instructions file",
+   "strategy": "loupe_files",
+   "tokens": 15535,
+   "found": 1,
+   "queries": []
+  },
+  {
+   "task": "Pull out facts about how this codebase is written, for the project instructions file",
+   "strategy": "loupe_rewrite",
+   "tokens": 6309,
+   "found": 0,
+   "queries": [
+    "coding style conventions",
+    "type hints usage",
+    "unit test coverage"
+   ]
+  },
+  {
+   "task": "Pull out facts about how this codebase is written, for the project instructions file",
+   "strategy": "loupe_interleave",
+   "tokens": 6828,
+   "found": 0,
+   "queries": [
+    "coding style conventions",
+    "type hints usage",
+    "unit test coverage"
+   ]
+  },
+  {
+   "task": "Measure how much two groups of symbols overlap",
+   "strategy": "whole_files",
+   "tokens": 43189,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Measure how much two groups of symbols overlap",
+   "strategy": "grep_defs",
+   "tokens": 42355,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Measure how much two groups of symbols overlap",
+   "strategy": "loupe",
+   "tokens": 2162,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Measure how much two groups of symbols overlap",
+   "strategy": "loupe_files",
+   "tokens": 6811,
+   "found": 0,
+   "queries": []
+  },
+  {
+   "task": "Measure how much two groups of symbols overlap",
+   "strategy": "loupe_rewrite",
+   "tokens": 7490,
+   "found": 1,
+   "queries": [
+    "symbol overlap calculation",
+    "group similarity measure",
+    "set intersection size"
+   ]
+  },
+  {
+   "task": "Measure how much two groups of symbols overlap",
+   "strategy": "loupe_interleave",
+   "tokens": 7018,
+   "found": 1,
+   "queries": [
+    "symbol overlap calculation",
+    "group similarity measure",
+    "set intersection size"
+   ]
+  }
+ ]
+}

@@ -59,3 +59,31 @@ def test_grep_baseline_ranks_by_definitions_and_paths(tmp_path: Path) -> None:
     (tmp_path / "other.py").write_text("# eviction decay eviction decay in a comment only\n")
     bundle = grep_defs_context("eviction cache decay", tmp_path, len)
     assert bundle.files == ("eviction.py",)
+
+
+def test_interleave_takes_every_querys_best_hit_before_any_second_hit() -> None:
+    from loupe_agents.roles.rewrite import interleave_hits
+
+    noisy = [hit("n1"), hit("shared"), hit("n2")]
+    good = [hit("target"), hit("shared"), hit("g2")]
+    third = [hit("t1"), hit("shared"), hit("t2")]
+    merged = interleave_hits([noisy, good, third], limit=4)
+    assert [h.id for h in merged] == ["n1", "target", "t1", "shared"]
+    assert "target" not in [h.id for h in merge_hits([noisy, good, third], limit=1)]  # what RRF did
+
+
+def test_interleave_handles_uneven_and_empty_lists() -> None:
+    from loupe_agents.roles.rewrite import interleave_hits
+
+    assert interleave_hits([], limit=5) == []
+    assert [h.id for h in interleave_hits([[hit("a")], [], [hit("b"), hit("c")]], limit=5)] == ["a", "b", "c"]
+
+
+def test_interleave_rule_needs_gain_over_rrf_and_files() -> None:
+    from loupe_agents.measure.practical_judge import judge_interleave
+
+    base = {"whole": PracticalTotals(1000, 0), "grep": PracticalTotals(800, 0)}
+    files, rrf = PracticalTotals(500, 6), PracticalTotals(500, 7)
+    assert judge_interleave(PracticalTotals(500, 9), base, files, rrf).passed
+    assert not judge_interleave(PracticalTotals(500, 8), base, files, rrf).passed  # only +1 over RRF
+    assert not judge_interleave(PracticalTotals(600, 9), base, files, rrf).passed  # above 70% of grep
