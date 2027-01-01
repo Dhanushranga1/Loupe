@@ -60,3 +60,46 @@ what Claude Code could read as an MCP resource later (an approval-gated change, 
 cap forces this); the file paths alone carry much of the vocabulary. 12 tasks, one
 repository, wording by the person who knows the code. The map costs up to 2,500 tokens per
 task; if it lifts recall only slightly it may not be worth that.
+
+## Update: result (2027-01-01)
+
+Run once on the tree at `9d783ac`, as written. The map was 2,486 tokens (111 files). Output:
+`benchmarks/results/*-practical-tasks-0019-official.{md,json}`.
+
+| Strategy | Mean tokens | Targets found (of 12) |
+|---|---|---|
+| whole_files | 42,431 | 1 |
+| grep_defs | 31,460 | 0 |
+| loupe (single shot) | 2,033 | 9 |
+| loupe_files | 10,538 | 10 |
+| loupe_rewrite (no map) | 8,414 | 9 |
+| loupe_mapped | 13,158 | 9 |
+
+**Verdict by the rule: FAIL.** `loupe_mapped` found 9, the same as `loupe_rewrite` (needed
+2 more) and one fewer than `loupe_files`. It also cost about 4,700 tokens more than
+`loupe_rewrite`, almost all of it the map. The design was not changed afterwards.
+
+**What happened, task by task.** The map changed four outcomes: two gains and two losses.
+- Gained: "rank symbols by how many others depend on them" (plain queries stayed in the
+  task's own words; mapped ones named `compute_pagerank`) and "search using an imagined
+  answer" (plain queries drifted to "mock search result").
+- Lost: "summarize the big pieces of the system" (plain: "architecture overview"; mapped:
+  "graph builder", "retrieval semantic", names from the map that pointed at the wrong
+  files) and "check whether the retrieved code contains the code that was changed" (mapped
+  picked `diff_hunks_between_commits` from the map). So grounding in real names helps when the
+  task matches a name in the map and misleads when the model grabs a nearby name.
+- Unchanged miss: "list risky code that has no tests" (all strategies).
+
+**What this set shows about the whole approach.** This set was easier: a single search alone
+found 9 of 12 at 2,033 tokens, so there was little room for anything to help. Across the
+three task sets run so far (37 targets), single search found 20, file expansion 25, rewriting
+28; the baselines found 0 to 1. Differences between rewrite variants (merge, map) have all
+been within two targets of each other in either direction, which twelve tasks cannot
+separate from noise.
+
+**Conclusion.** The map is not adopted. Rewriting queries is the one change that has paid
+in two of three sets and is cheap (about 8-10k tokens including the model call); merge
+variants and the map add cost or complexity without a shown gain. Further tuning of this
+agent-side pipeline on twelve-task sets would mostly measure noise. The remaining gain is
+more likely in evaluating outcomes (does the agent finish the task correctly with this
+context) than in finding one more target per set.
