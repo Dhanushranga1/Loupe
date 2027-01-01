@@ -34,3 +34,43 @@ is at most 70% of `W1`'s. If `W1` fails, the cost comparison is void. Run once e
 **Caveats:** one task, one repository, one baseline run; about 30% cost noise between
 identical runs was seen in 0015, so a saving under that cannot be shown. The prompt names
 behavior, not code, which is friendlier than no hint but more honest than naming the file.
+
+## Update: result (2027-01-01)
+
+Run once each as written. Raw rows: `benchmarks/results/20270101-end-to-end-search-task-official.json`.
+
+| Run | Hidden test | Existing tests | Cost (USD) | Turns | Loupe calls | Other calls |
+|---|---|---|---|---|---|---|
+| W1 without Loupe | pass | pass | 0.310 | 9 | 0 | Grep 1, Read 1, Edit 4, Bash 1 |
+| L1 with Loupe | pass | pass | 0.441 | 13 | 1 (`search_symbols`) | ToolSearch 1, Read 2, Edit 5, Grep 1, Bash 1 |
+| L2 with Loupe | pass | fail* | 0.622 | 18 | 2 (`search_symbols`, `get_symbol`) | ToolSearch 1, Grep 2, Read 1, Edit 5, Bash 5 |
+
+**Verdict by the rule: FAIL.** Loupe was used (1 and 2 calls), but the mean cost of the Loupe
+runs, $0.531, is 171% of the run without it, not at most 70%. The L2 existing-test failure
+alone also fails the rule, but see the note.
+
+*Note on L2: its change is correct (the hidden test and the change match the reference).
+The one failing existing test, `test_fused_recall_at_3_beats_or_matches_either_signal_alone`,
+fails on the **unmodified** code too when the repository sits at that run's directory path.
+Symbol ids depend on the path, and ties are broken by id, so the test's outcome depends on
+where the repo is checked out. That is a latent bug in the existing test suite, found by
+this run, and is on the checklist.
+
+What the runs show:
+- **Loupe worked as a locator.** Both times the agent searched in code words ("rank
+  fusion combine BM25 and embedding results") and got the right function first.
+- **It did not save anything, because the task was an edit.** The agent still read the
+  whole file afterwards: Claude Code's Edit tool needs the file to have been read first, so
+  an exact symbol cannot replace the read when the goal is to change code.
+- **It added steps.** Loupe's tools are loaded on demand, which costs a ToolSearch turn,
+  and the agent then also grepped for callers. Turns went from 9 to 13 and 18.
+- **The task was still too easy without Loupe:** one Grep found `fusion.py` although the
+  prompt never named it. Plain words were enough for Grep.
+- **Noise:** runs that behave alike differed by about 30% in cost in 0015; the gap here
+  (40% to 100%) is larger but from three runs, so it is suggestive, not proven.
+
+What this suggests, not proves: for small, single-file edits in a repo this size, Claude
+Code with Grep and Read is cheaper than with Loupe. Loupe's case, if it has one, is in
+tasks where the reading is large and exploratory (understanding across many files), not in
+locating one function to edit. The next test, if wanted, is an exploration task ("explain
+how X works across the codebase") scored on answer quality and tokens.
