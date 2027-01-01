@@ -54,3 +54,18 @@ the full core suite passes (365).
 **What it does not fix.** The underlying sensitivity is real: on a 9-query fixture, a single
 tie can move fused recall@3 below either signal alone. The test is honest about that; it
 should not be weakened. A larger labeled set would make it robust.
+
+## Rerun of decision 0016 with the hint (rule written before the runs)
+
+Same task, prompt, tree (`86b62bb`), permissions, budget cap and scoring as 0016; the
+server now carries the `alwaysLoad` hint. Three fresh runs: `W2` without Loupe, `L3` and
+`L4` with Loupe. Existing tests are judged after removing the path effect from part 2 only
+in the sense that the test fixture fix is in the server tree, not in the served copy, so a
+failing `test_fused_recall...` at a run's path is reported as the known path effect and
+not counted against the run.
+- **Rule (same as 0016):** Loupe passes if both `L` runs pass the hidden test and their mean
+  cost is at most 70% of the mean cost without Loupe. The without-Loupe cost used is the
+  mean of `W1` (0016) and `W2`, since one run is too noisy.
+- **Also reported, not part of the rule:** turns, whether a `ToolSearch` turn occurred,
+  and Loupe calls.
+- Run once; no changes afterwards to improve the result.
